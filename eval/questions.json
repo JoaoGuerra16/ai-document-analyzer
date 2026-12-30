@@ -112,6 +112,124 @@
     "relevant": []
   },
   {
+    "id": "tune-9",
+    "split": "tune",
+    "question": "Is it enough to make backups, or do they also have to be tested?",
+    "reference": "They must be created, protected, maintained and tested.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 25,
+        "evidence": "Backups of data are created, protected, maintained, and tested"
+      }
+    ]
+  },
+  {
+    "id": "tune-10",
+    "split": "tune",
+    "question": "Who is ultimately accountable for security problems in a company?",
+    "reference": "Organizational leadership is responsible and accountable for cybersecurity risk.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 22,
+        "evidence": "Organizational leadership is responsible and accountable for cybersecurity risk"
+      }
+    ]
+  },
+  {
+    "id": "tune-11",
+    "split": "tune",
+    "question": "Do supplier risk plans still matter once the contract is over?",
+    "reference": "Yes, they include provisions for activities after the partnership or service agreement ends.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 23,
+        "evidence": "provisions for activities that occur after the conclusion of a partnership or service agreement"
+      }
+    ]
+  },
+  {
+    "id": "tune-12",
+    "split": "tune",
+    "question": "How do the most mature organizations use past experience to improve their security?",
+    "reference": "They adapt practices based on previous and current activities, including lessons learned and predictive indicators (Tier 4, Adaptive).",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 30,
+        "evidence": "including lessons learned and predictive indicators"
+      }
+    ]
+  },
+  {
+    "id": "tune-13",
+    "split": "tune",
+    "question": "Should a company watch what its staff do on its systems?",
+    "reference": "Yes, personnel activity and technology usage are monitored to find potentially adverse events.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 26,
+        "evidence": "Personnel activity and technology usage are monitored"
+      }
+    ]
+  },
+  {
+    "id": "tune-14",
+    "split": "tune",
+    "question": "Is testing an AI model in the lab enough to know its risks?",
+    "reference": "No, laboratory measurements may differ from risks that emerge in operational, real-world settings.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 11,
+        "evidence": "these measurements may differ from risks that emerge in operational, real-world settings"
+      }
+    ]
+  },
+  {
+    "id": "tune-15",
+    "split": "tune",
+    "question": "Does every AI system need a person supervising it?",
+    "reference": "No, some may not require human oversight, while others specifically do.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 45,
+        "evidence": "Some AI systems may not require human oversight"
+      }
+    ]
+  },
+  {
+    "id": "tune-16",
+    "split": "tune",
+    "question": "Can a private cloud be run by an outside company?",
+    "reference": "Yes, it may be owned, managed and operated by a third party.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 7,
+        "evidence": "exclusive use by a single organization comprising multiple consumers"
+      }
+    ]
+  },
+  {
+    "id": "tune-17",
+    "split": "tune",
+    "question": "How long does it take to get certified in the Cybersecurity Framework?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "tune-18",
+    "split": "tune",
+    "question": "What is the capital of Peru?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
     "id": "test-1",
     "split": "test",
     "question": "What does rapid elasticity mean in cloud computing?",

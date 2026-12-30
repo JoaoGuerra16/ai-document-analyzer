@@ -18,14 +18,14 @@ Vectors are cached in `.cache/`, so later runs are faster.
   [SP 800-145](https://doi.org/10.6028/NIST.SP.800-145),
   [CSWP 29](https://doi.org/10.6028/NIST.CSWP.29) and
   [AI 100-1](https://doi.org/10.6028/NIST.AI.100-1).
-- **Questions:** 25, each with a reference answer. Answerable questions list the pages
+- **Questions:** 35, each with a reference answer. Answerable questions list the pages
   that contain the answer and a phrase that proves it. A test checks every phrase.
 
 | Split | Answerable | Not in the documents | Use |
 |---|---|---|---|
-| `tune` | 6 | 2 | Choose settings such as the threshold |
+| `tune` | 14 | 4 | Choose settings such as the threshold |
 | `test` | 8 | 4 | Report results; never used to choose settings |
-| `follow_up` | 5 | 0 | Decide whether query rewriting is worth it |
+| `follow_up` | 5 | 0 | Develop and judge query rewriting; not an independent test |
 
 ## Metrics
 
@@ -34,36 +34,48 @@ Vectors are cached in `.cache/`, so later runs are faster.
 - **page:** a chunk counts if it comes from an annotated page.
 - **evidence:** the chunk must also contain the annotated phrase.
 
+- **answered / refused:** answerable questions that got an answer, and the others that
+  were refused.
+- **cited_relevant_page:** answers that cite at least one annotated page.
+
 Answers are reviewed by hand against the reference.
 
-## Baseline
+## Results
 
-Before any RAG improvement: chunks of 1000 characters with 200 overlap, 3 chunks per
-question. Measured on 2026-12-30.
+Measured on 2026-12-30 with Ollama (`llama3.1:8b`, `embeddinggemma`): chunks of 1000
+characters with 200 overlap, 3 chunks per question. "Before" is the code without the
+stage 4 changes, but with the more reliable index, so that only the changes differ.
 
-| | Gemini | Ollama |
+| | Before | After |
 |---|---|---|
-| Models | `gemini-3.5-flash-lite`, `gemini-embedding-2` | `llama3.1:8b`, `embeddinggemma` |
-| `test` page hit@3 | 1.00 | 1.00 |
+| `tune` evidence hit@3 | 0.79 | 0.79 |
 | `test` evidence hit@3 | 0.75 | 0.75 |
-| `test` evidence MRR@10 | 0.63 | 0.63 |
-| `follow_up` evidence hit@3 | 0.60 | 0.80 |
+| `follow_up` evidence hit@3 | 0.80 | 1.00 |
+| `follow_up` evidence MRR@10 | 0.70 | 0.80 |
+| Shown sources that are annotated pages | 25 of 66 | 21 of 26 |
+| Sources shown for questions without an answer | 21 | 0 |
 
 Manual review of the answers:
 
-| | Gemini | Ollama |
+| | Before | After |
 |---|---|---|
-| `tune`, answerable | 6 of 6 correct | 6 of 6 correct |
-| `test`, answerable | 5 of 8 correct, 3 partial | 6 of 8 correct, 1 partial, 1 wrongly refused |
-| `follow_up` | 2 of 5 correct, 1 wrong, 2 wrongly refused | 3 of 5 correct, 1 unsupported, 1 wrong |
-| Not in the documents | 6 of 6 refused | 6 of 6 refused |
+| `tune`, answerable (14) | 11 correct, 1 partial, 1 unsupported, 1 refused | 11 correct, 1 partial, 2 refused |
+| `test`, answerable (8) | 6 correct, 1 partial, 1 refused | 5 correct, 1 partial, 2 refused |
+| `follow_up` (5) | 3 correct, 1 unsupported, 1 wrong | 3 correct, 1 partial, 1 refused |
+| Not in the documents (8) | 8 refused | 8 refused |
 
 What this shows:
 
-- The right page is always found for `test`, but sometimes through the wrong chunk.
-  `test-3` and `test-5` fail for that reason with both providers.
-- Follow-up questions are searched without their context, so some find nothing useful.
-- Refusal already works. A threshold has to avoid making it worse.
+- Wrong and unsupported answers went from 3 to 0. The price is more refusals, including
+  two where the answer was retrieved (`test-2`, `follow-5`).
+- Sources became useful: most cited pages are the annotated ones.
+- Rewriting helps retrieval, but can lose detail: in `follow-1` it dropped the name of
+  the service model, and the answer mixed two models.
+- The threshold only stops questions far from the documents, such as `tune-18`.
+- `test-3` still fails because the right chunk is not among the first three.
 
-With so few questions, one answer changes a result by 12 to 20 points. Treat the numbers
+With so few questions, one answer changes a result by 7 to 20 points. Treat the numbers
 as indications, and compare runs only within the same provider.
+
+`baseline-gemini.json` is older: 25 questions, default index and no stage 4 changes. It is
+not comparable with the table above.

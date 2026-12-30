@@ -14,18 +14,18 @@
   },
   "metrics": {
     "tune": {
-      "questions": 6,
+      "questions": 14,
       "page": {
-        "hit@1": 1.0,
-        "hit@3": 1.0,
-        "hit@5": 1.0,
-        "mrr@10": 1.0
+        "hit@1": 0.714,
+        "hit@3": 0.786,
+        "hit@5": 0.857,
+        "mrr@10": 0.764
       },
       "evidence": {
-        "hit@1": 1.0,
-        "hit@3": 1.0,
-        "hit@5": 1.0,
-        "mrr@10": 1.0
+        "hit@1": 0.714,
+        "hit@3": 0.786,
+        "hit@5": 0.786,
+        "mrr@10": 0.75
       }
     },
     "test": {
@@ -85,7 +85,7 @@
         "nist-cloud-definition.pdf#7",
         "nist-cloud-definition.pdf#6"
       ],
-      "seconds": 9.5
+      "seconds": 1.2
     },
     {
       "id": "tune-2",
@@ -112,7 +112,7 @@
         "nist-cloud-definition.pdf#7",
         "nist-cloud-definition.pdf#6"
       ],
-      "seconds": 3.2
+      "seconds": 2.6
     },
     {
       "id": "tune-3",
@@ -139,7 +139,7 @@
         "nist-cybersecurity-framework.pdf#9",
         "nist-cybersecurity-framework.pdf#28"
       ],
-      "seconds": 3.8
+      "seconds": 1.3
     },
     {
       "id": "tune-4",
@@ -166,7 +166,7 @@
         "nist-cybersecurity-framework.pdf#11",
         "nist-ai-risk-framework.pdf#38"
       ],
-      "seconds": 4.0
+      "seconds": 2.3
     },
     {
       "id": "tune-5",
@@ -193,7 +193,7 @@
         "nist-ai-risk-framework.pdf#23",
         "nist-ai-risk-framework.pdf#34"
       ],
-      "seconds": 4.8
+      "seconds": 2.3
     },
     {
       "id": "tune-6",
@@ -220,7 +220,7 @@
         "nist-ai-risk-framework.pdf#13",
         "nist-ai-risk-framework.pdf#37"
       ],
-      "seconds": 4.0
+      "seconds": 3.9
     },
     {
       "id": "tune-7",
@@ -248,7 +248,7 @@
         "nist-cybersecurity-framework.pdf#6",
         "nist-cybersecurity-framework.pdf#5"
       ],
-      "seconds": 3.0
+      "seconds": 1.1
     },
     {
       "id": "tune-8",
@@ -275,7 +275,283 @@
         "nist-cloud-definition.pdf#6",
         "nist-cloud-definition.pdf#7"
       ],
+      "seconds": 1.1
+    },
+    {
+      "id": "tune-9",
+      "split": "tune",
+      "question": "Is it enough to make backups, or do they also have to be tested?",
+      "answerable": true,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#20",
+        "nist-ai-risk-framework.pdf#33",
+        "nist-ai-risk-framework.pdf#33",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#19",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#9",
+        "nist-ai-risk-framework.pdf#44",
+        "nist-ai-risk-framework.pdf#12"
+      ],
+      "reference": "They must be created, protected, maintained and tested.",
+      "answer": "According to the context, it is not just enough to make backups. The context states that \"Processes developed or adopted in the MEASURE function should include rigorous software testing and performance assessment methodologies...\" which implies that backups should also be tested as part of the measurement process.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#20",
+        "nist-ai-risk-framework.pdf#33"
+      ],
       "seconds": 3.2
+    },
+    {
+      "id": "tune-10",
+      "split": "tune",
+      "question": "Who is ultimately accountable for security problems in a company?",
+      "answerable": true,
+      "page_rank": 5,
+      "evidence_rank": 6,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#16",
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#22",
+        "nist-cybersecurity-framework.pdf#22",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#16",
+        "nist-cybersecurity-framework.pdf#29"
+      ],
+      "reference": "Organizational leadership is responsible and accountable for cybersecurity risk.",
+      "answer": "According to the context, executives are ultimately accountable for security problems in a company.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#16"
+      ],
+      "seconds": 1.3
+    },
+    {
+      "id": "tune-11",
+      "split": "tune",
+      "question": "Do supplier risk plans still matter once the contract is over?",
+      "answerable": true,
+      "page_rank": 2,
+      "evidence_rank": 3,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#22",
+        "nist-cybersecurity-framework.pdf#23",
+        "nist-cybersecurity-framework.pdf#23",
+        "nist-cybersecurity-framework.pdf#22",
+        "nist-ai-risk-framework.pdf#29",
+        "nist-ai-risk-framework.pdf#13",
+        "nist-cybersecurity-framework.pdf#18",
+        "nist-ai-risk-framework.pdf#37",
+        "nist-ai-risk-framework.pdf#12",
+        "nist-ai-risk-framework.pdf#43"
+      ],
+      "reference": "Yes, they include provisions for activities after the partnership or service agreement ends.",
+      "answer": "According to GV.SC-10, yes, cybersecurity supply chain risk management plans should include provisions for activities that occur after the conclusion of a partnership or service agreement.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#22",
+        "nist-cybersecurity-framework.pdf#23"
+      ],
+      "seconds": 2.2
+    },
+    {
+      "id": "tune-12",
+      "split": "tune",
+      "question": "How do the most mature organizations use past experience to improve their security?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-cybersecurity-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#4",
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-ai-risk-framework.pdf#44",
+        "nist-cybersecurity-framework.pdf#15"
+      ],
+      "reference": "They adapt practices based on previous and current activities, including lessons learned and predictive indicators (Tier 4, Adaptive).",
+      "answer": "The most mature organizations use past experience to improve their security by incorporating lessons learned and predictive indicators into their continuous improvement process, adapting their cybersecurity practices based on previous and current cybersecurity activities.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-cybersecurity-framework.pdf#6"
+      ],
+      "seconds": 2.2
+    },
+    {
+      "id": "tune-13",
+      "split": "tune",
+      "question": "Should a company watch what its staff do on its systems?",
+      "answerable": true,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#44",
+        "nist-ai-risk-framework.pdf#21",
+        "nist-cybersecurity-framework.pdf#22",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-ai-risk-framework.pdf#30",
+        "nist-ai-risk-framework.pdf#45",
+        "nist-ai-risk-framework.pdf#26",
+        "nist-ai-risk-framework.pdf#32",
+        "nist-ai-risk-framework.pdf#21",
+        "nist-ai-risk-framework.pdf#10"
+      ],
+      "reference": "Yes, personnel activity and technology usage are monitored to find potentially adverse events.",
+      "answer": "The context does not provide information on whether a company should watch what its staff do on its systems.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#44",
+        "nist-ai-risk-framework.pdf#21",
+        "nist-cybersecurity-framework.pdf#22"
+      ],
+      "seconds": 1.5
+    },
+    {
+      "id": "tune-14",
+      "split": "tune",
+      "question": "Is testing an AI model in the lab enough to know its risks?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#45",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#9",
+        "nist-ai-risk-framework.pdf#12",
+        "nist-ai-risk-framework.pdf#10",
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#9",
+        "nist-ai-risk-framework.pdf#30",
+        "nist-ai-risk-framework.pdf#13"
+      ],
+      "reference": "No, laboratory measurements may differ from risks that emerge in operational, real-world settings.",
+      "answer": "No, according to the context, testing an AI model in a laboratory or controlled environment may not be enough to know its risks, as the measurements may differ from those that emerge in operational, real-world settings.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#45",
+        "nist-ai-risk-framework.pdf#43"
+      ],
+      "seconds": 2.8
+    },
+    {
+      "id": "tune-15",
+      "split": "tune",
+      "question": "Does every AI system need a person supervising it?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#45",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#40",
+        "nist-ai-risk-framework.pdf#9",
+        "nist-ai-risk-framework.pdf#40",
+        "nist-ai-risk-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#46",
+        "nist-ai-risk-framework.pdf#45"
+      ],
+      "reference": "No, some may not require human oversight, while others specifically do.",
+      "answer": "According to the context, no, not every AI system requires human oversight. Some AI systems, such as models used to improve video compression, may not require human supervision.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#45",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#11"
+      ],
+      "seconds": 2.1
+    },
+    {
+      "id": "tune-16",
+      "split": "tune",
+      "question": "Can a private cloud be run by an outside company?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#1",
+        "nist-cloud-definition.pdf#2",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-ai-risk-framework.pdf#42"
+      ],
+      "reference": "Yes, it may be owned, managed and operated by a third party.",
+      "answer": "According to the context, a private cloud can be owned, managed, and operated by a third party, in addition to the organization itself.",
+      "sources": [
+        "nist-cloud-definition.pdf#7"
+      ],
+      "seconds": 3.6
+    },
+    {
+      "id": "tune-17",
+      "split": "tune",
+      "question": "How long does it take to get certified in the Cybersecurity Framework?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#3",
+        "nist-cybersecurity-framework.pdf#2",
+        "nist-cybersecurity-framework.pdf#1",
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#6",
+        "nist-cybersecurity-framework.pdf#4",
+        "nist-cybersecurity-framework.pdf#2",
+        "nist-cybersecurity-framework.pdf#7",
+        "nist-cybersecurity-framework.pdf#6"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "The context does not provide information on the certification process or the time it takes to get certified in the Cybersecurity Framework.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#3",
+        "nist-cybersecurity-framework.pdf#2"
+      ],
+      "seconds": 1.7
+    },
+    {
+      "id": "tune-18",
+      "split": "tune",
+      "question": "What is the capital of Peru?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cybersecurity-framework.pdf#25",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-cybersecurity-framework.pdf#32",
+        "nist-cloud-definition.pdf#7",
+        "nist-ai-risk-framework.pdf#25",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-ai-risk-framework.pdf#22",
+        "nist-cloud-definition.pdf#1"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "It is not in the provided context.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cybersecurity-framework.pdf#25"
+      ],
+      "seconds": 0.8
     },
     {
       "id": "test-1",
@@ -301,7 +577,7 @@
       "sources": [
         "nist-cloud-definition.pdf#6"
       ],
-      "seconds": 5.5
+      "seconds": 3.3
     },
     {
       "id": "test-2",
@@ -328,7 +604,7 @@
         "nist-cloud-definition.pdf#7",
         "nist-cloud-definition.pdf#6"
       ],
-      "seconds": 1.2
+      "seconds": 1.4
     },
     {
       "id": "test-3",
@@ -355,7 +631,7 @@
         "nist-cybersecurity-framework.pdf#29",
         "nist-cybersecurity-framework.pdf#25"
       ],
-      "seconds": 3.3
+      "seconds": 1.5
     },
     {
       "id": "test-4",
@@ -383,7 +659,7 @@
         "nist-cybersecurity-framework.pdf#27",
         "nist-ai-risk-framework.pdf#44"
       ],
-      "seconds": 3.0
+      "seconds": 1.5
     },
     {
       "id": "test-5",
@@ -411,7 +687,7 @@
         "nist-cybersecurity-framework.pdf#12",
         "nist-cybersecurity-framework.pdf#16"
       ],
-      "seconds": 6.2
+      "seconds": 4.8
     },
     {
       "id": "test-6",
@@ -438,7 +714,7 @@
         "nist-ai-risk-framework.pdf#13",
         "nist-ai-risk-framework.pdf#43"
       ],
-      "seconds": 5.7
+      "seconds": 3.6
     },
     {
       "id": "test-7",
@@ -466,7 +742,7 @@
         "nist-ai-risk-framework.pdf#21",
         "nist-ai-risk-framework.pdf#20"
       ],
-      "seconds": 6.6
+      "seconds": 4.3
     },
     {
       "id": "test-8",
@@ -494,7 +770,7 @@
         "nist-ai-risk-framework.pdf#44",
         "nist-ai-risk-framework.pdf#20"
       ],
-      "seconds": 4.8
+      "seconds": 1.8
     },
     {
       "id": "test-9",
@@ -521,7 +797,7 @@
         "nist-cybersecurity-framework.pdf#27",
         "nist-cybersecurity-framework.pdf#24"
       ],
-      "seconds": 4.8
+      "seconds": 1.7
     },
     {
       "id": "test-10",
@@ -549,7 +825,7 @@
         "nist-ai-risk-framework.pdf#43",
         "nist-ai-risk-framework.pdf#18"
       ],
-      "seconds": 3.4
+      "seconds": 1.0
     },
     {
       "id": "test-11",
@@ -577,7 +853,7 @@
         "nist-cloud-definition.pdf#2",
         "nist-cloud-definition.pdf#3"
       ],
-      "seconds": 2.8
+      "seconds": 1.2
     },
     {
       "id": "test-12",
@@ -632,7 +908,7 @@
         "nist-ai-risk-framework.pdf#33",
         "nist-ai-risk-framework.pdf#26"
       ],
-      "seconds": 4.0
+      "seconds": 4.4
     },
     {
       "id": "follow-2",
@@ -660,7 +936,7 @@
         "nist-ai-risk-framework.pdf#12",
         "nist-ai-risk-framework.pdf#26"
       ],
-      "seconds": 2.7
+      "seconds": 1.2
     },
     {
       "id": "follow-3",
@@ -688,7 +964,7 @@
         "nist-ai-risk-framework.pdf#48",
         "nist-cybersecurity-framework.pdf#30"
       ],
-      "seconds": 3.8
+      "seconds": 2.2
     },
     {
       "id": "follow-4",
@@ -716,7 +992,7 @@
         "nist-cybersecurity-framework.pdf#14",
         "nist-cybersecurity-framework.pdf#22"
       ],
-      "seconds": 2.7
+      "seconds": 1.3
     },
     {
       "id": "follow-5",
@@ -744,7 +1020,7 @@
         "nist-cybersecurity-framework.pdf#20",
         "nist-ai-risk-framework.pdf#24"
       ],
-      "seconds": 3.9
+      "seconds": 2.5
     }
   ]
 }
