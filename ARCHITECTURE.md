@@ -15,7 +15,7 @@ reranking and hybrid search.
 | Stage | Content | State |
 |---|---|---|
 | 1. Run | Merged history, dependencies, model, HTTP errors | Done; checked by hand against the real Gemini API |
-| 2. Structure | Target components, page metadata, hash IDs, tests | Planned |
+| 2. Structure | Settings, components, page metadata, hash IDs, tests | Done |
 | 3. Measure | Evaluation set and script | Planned |
 | 4. Improve RAG | Threshold, citations, refusal; prefixes and query rewriting if they measure better | Planned |
 | 5. Present | List and delete documents, web page, README | Planned |
@@ -24,57 +24,49 @@ Update this table and move content from "Target" to "Current" as each stage land
 
 ## Current
 
-| Component | Responsibility |
-|---|---|
-| `app/api/documents.py` | Validates the upload and runs the ingestion steps |
-| `app/api/chat.py` | Receives questions and returns answers |
-| `app/services/pdf_service.py` | PDF bytes to one text string |
-| `app/services/text_service.py` | Text to chunks (1000 characters, 200 overlap) |
-| `app/services/vector_service.py` | Embeds chunks and writes them to Chroma |
-| `app/services/rag_service.py` | Retrieves chunks and generates the answer |
-| `app/config.py` | Reads `GEMINI_API_KEY` |
-
-- **Upload:** validate, extract text, split, embed, store with the file name.
-- **Question:** embed the question, take the 3 nearest chunks, send them with the last
-  4 history messages to Gemini, return the answer and file names.
-
-## Target
-
 ```
 app/
 ├── main.py           app, logging, error mapping
-├── config.py         settings
+├── config.py         settings, read from the environment and .env
 ├── dependencies.py   creates and connects objects
 ├── schemas.py        requests and responses
-├── errors.py
+├── errors.py         InvalidDocumentError (422), ProviderError (503)
 ├── api/              documents, chat
-├── rag/
-│   ├── pdf.py        bytes to pages
-│   ├── chunking.py   pages to chunks
-│   ├── embeddings.py Gemini embeddings (task prefixes under evaluation)
-│   ├── store.py      DocumentStore (Chroma)
-│   ├── prompts.py
-│   ├── ingestion.py  IngestionService
-│   └── answering.py  RAGService
-└── static/           web page
+└── rag/
+    ├── pdf.py        bytes to pages
+    ├── chunking.py   pages to chunks (1000 characters, 200 overlap)
+    ├── store.py      DocumentStore (Chroma)
+    ├── prompts.py
+    ├── ingestion.py  IngestionService
+    └── answering.py  RAGService
 ```
 
-**Upload**
+**Upload** (`POST /api/documents`)
 
-1. Validate size and signature, compute the SHA-256.
+1. Validate type, size and signature, compute the SHA-256.
 2. Return the existing document if it is already stored.
 3. Extract pages; reject the file if there is no text.
 4. Split each page and store chunks with `document_id`, `filename`, `page` and
    `chunk_index`.
 
-**Question**
+**Question** (`POST /api/chat`)
 
-1. With history, rewrite the question to stand alone. If that fails, use the original.
-2. Retrieve the nearest chunks.
-3. If none passes the threshold, return `not_found` without generating an answer.
-4. Send the standalone question and numbered excerpts to the LLM.
-5. If the LLM reports that the answer is missing, return `not_found`.
-6. Drop citations that do not exist and return only the cited sources.
+1. Retrieve the 3 nearest chunks, optionally from one document.
+2. If the store has no match, return a fixed answer without calling the LLM.
+3. Send the chunks, the last 4 history messages and the question to the LLM.
+4. Return the answer and the file and page of every retrieved chunk.
+
+## Target
+
+What stages 4 and 5 change:
+
+- `answering.py`: relevance threshold, `not_found` status, numbered citations. Only
+  cited sources are returned; citations that do not exist are dropped.
+- Query rewriting: with history, turn the question into one that stands alone. If that
+  fails, use the original. History then leaves the answer prompt.
+- `embeddings.py`: Gemini embeddings with task prefixes, if they measure better.
+- `store.py` and `api/documents.py`: list and delete documents.
+- `static/`: web page.
 
 ## Decisions
 
@@ -83,8 +75,8 @@ Accepted for the target; implemented only where "Status" says so.
 **Keep LangChain, with the RAG flow in plain Python.** It already provides interfaces
 for chat models and embeddings, so we write none of our own. Cost: a large dependency.
 
-**One `DocumentStore` for Chroma.** Collection settings are duplicated today, and
-changing one side breaks retrieval. Cost: replacing Chroma means rewriting this class.
+**One `DocumentStore` for Chroma.** Upload and search share the same collection
+settings, and the rest of the code does not depend on Chroma. Cost: replacing Chroma means rewriting this class.
 
 **Split by page.** Gives exact page citations. Cost: sentences that cross a page break
 are cut.
@@ -112,6 +104,6 @@ step, no CORS.
 - Listing documents reads the metadata of every chunk; fine at this scale.
 - The Gemini free tier uses submitted content to improve Google products. Use public
   documents only.
-- `sources` lists every retrieved file, including files the answer did not use.
+- `sources` lists every retrieved page, including pages the answer did not use.
 - `gemini-embedding-2` ignores the `task_type` that LangChain sends: vectors were
   identical with and without it (checked 2026-12-30). No workaround is needed.

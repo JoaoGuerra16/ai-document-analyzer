@@ -26,9 +26,6 @@ Report unrelated problems; do not fix them.
 
 ## Boundaries
 
-These describe the target structure. Until stage 2 is done the code does not follow
-them all; apply them to new code and do not restructure outside that task.
-
 - `app/api/` handles HTTP only.
 - `app/rag/` never imports FastAPI.
 - Only `store.py` imports Chroma.

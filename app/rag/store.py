@@ -1,0 +1,73 @@
+from dataclasses import dataclass
+from pathlib import Path
+
+from langchain_chroma import Chroma
+from langchain_core.documents import Document
+from langchain_core.embeddings import Embeddings
+
+from app.errors import ProviderError
+
+
+@dataclass(frozen=True)
+class StoredDocument:
+    document_id: str
+    filename: str
+    chunk_count: int
+
+
+class DocumentStore:
+    """Stores and searches document chunks. The only class that knows Chroma."""
+
+    def __init__(
+        self, embeddings: Embeddings, directory: Path, embedding_model: str
+    ) -> None:
+        # One collection per model: vectors from different models are not comparable.
+        model_name = embedding_model.rsplit("/", maxsplit=1)[-1]
+        self._chroma = Chroma(
+            collection_name=f"documents-{model_name}",
+            embedding_function=embeddings,
+            persist_directory=str(directory),
+        )
+
+    def find(self, document_id: str) -> StoredDocument | None:
+        try:
+            found = self._chroma.get(
+                where={"document_id": document_id}, include=["metadatas"]
+            )
+        except Exception as e:
+            raise ProviderError("The document store could not be read.") from e
+        metadatas = found["metadatas"]
+        if not metadatas:
+            return None
+        return StoredDocument(document_id, metadatas[0]["filename"], len(metadatas))
+
+    def add(
+        self, document_id: str, filename: str, chunks: list[Document]
+    ) -> StoredDocument:
+        try:
+            self._chroma.add_texts(
+                texts=[chunk.page_content for chunk in chunks],
+                metadatas=[
+                    {
+                        **chunk.metadata,
+                        "document_id": document_id,
+                        "filename": filename,
+                        "chunk_index": index,
+                    }
+                    for index, chunk in enumerate(chunks)
+                ],
+                ids=[f"{document_id}:{index}" for index in range(len(chunks))],
+            )
+        except Exception as e:
+            raise ProviderError("The document could not be indexed.") from e
+        return StoredDocument(document_id, filename, len(chunks))
+
+    def search(
+        self, question: str, k: int, document_id: str | None = None
+    ) -> list[Document]:
+        """Return the k nearest chunks, optionally from a single document."""
+        where = {"document_id": document_id} if document_id else None
+        try:
+            return self._chroma.similarity_search(question, k=k, filter=where)
+        except Exception as e:
+            raise ProviderError("The documents could not be searched.") from e

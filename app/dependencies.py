@@ -1,0 +1,39 @@
+"""Creates and connects the application objects."""
+
+from functools import lru_cache
+
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
+
+from app.config import Settings
+from app.rag.answering import RAGService
+from app.rag.ingestion import IngestionService
+from app.rag.store import DocumentStore
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+@lru_cache
+def get_store() -> DocumentStore:
+    settings = get_settings()
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model=settings.embedding_model, google_api_key=settings.gemini_api_key
+    )
+    return DocumentStore(embeddings, settings.chroma_dir, settings.embedding_model)
+
+
+@lru_cache
+def get_ingestion_service() -> IngestionService:
+    settings = get_settings()
+    return IngestionService(get_store(), settings.chunk_size, settings.chunk_overlap)
+
+
+@lru_cache
+def get_rag_service() -> RAGService:
+    settings = get_settings()
+    llm = ChatGoogleGenerativeAI(
+        model=settings.llm_model, google_api_key=settings.gemini_api_key
+    )
+    return RAGService(llm, get_store(), settings.retrieval_k)
