@@ -9,7 +9,7 @@ from langchain_chroma import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-from app.core.config import settings
+from app.config import settings
 
 logger = logging.getLogger(__name__)
 
@@ -27,8 +27,7 @@ class RAGService:
             raise ValueError("GEMINI_API_KEY is missing from environment variables.")
 
         self.llm = ChatGoogleGenerativeAI(
-            model="gemini-2.5-flash",
-            temperature=0.2,
+            model="gemini-3.5-flash-lite",
             google_api_key=settings.GEMINI_API_KEY
         )
 

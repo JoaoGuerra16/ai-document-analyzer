@@ -1,17 +1,15 @@
-# Python / Backend
-backend/venv/
-backend/__pycache__/
+# Python
+.venv/
+venv/
+__pycache__/
 *.pyc
-.env
-backend/.env
 
-# Node / Frontend
-frontend/node_modules/
-frontend/build/
-frontend/dist/
+# Secrets
+.env
+
+# Local vector database
+chroma_data/
 
 # OS specific files
 .DS_Store
 Thumbs.db
-
-chroma_data/

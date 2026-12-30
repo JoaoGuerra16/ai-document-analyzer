@@ -3,7 +3,7 @@ from typing import List
 from langchain_chroma import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from app.core.config import settings
+from app.config import settings
 
 logger = logging.getLogger(__name__)
 

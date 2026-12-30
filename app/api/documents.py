@@ -38,7 +38,7 @@ async def upload_pdf(file: UploadFile = File(...)):
 
         if len(file_bytes) > MAX_FILE_SIZE:
             raise HTTPException(
-                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                 detail="File size exceeds the 5MB limit."
             )
 
@@ -64,10 +64,12 @@ async def upload_pdf(file: UploadFile = File(...)):
             first_chunk_preview=preview
         )
 
+    except HTTPException:
+        raise
     except ValueError as e:
         logger.warning(f"Validation error processing {file.filename}: {str(e)}")
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(e)
         )
     except RuntimeError as e:
