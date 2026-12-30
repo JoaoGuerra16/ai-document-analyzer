@@ -41,3 +41,9 @@ def test_documents_survive_a_restart_but_not_a_model_change(tmp_path):
 
     assert DocumentStore(embeddings, tmp_path, "model-a").find("id-1") is not None
     assert DocumentStore(embeddings, tmp_path, "model-b").find("id-1") is None
+
+
+def test_model_names_with_a_tag_are_accepted(tmp_path):
+    store = DocumentStore(DeterministicFakeEmbedding(size=32), tmp_path, "org/model:8b")
+
+    assert store.find("missing") is None

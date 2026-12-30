@@ -3,4 +3,4 @@ class InvalidDocumentError(Exception):
 
 
 class ProviderError(Exception):
-    """Gemini or Chroma failed. The message is shown to the user."""
+    """The model provider or Chroma failed. The message is shown to the user."""

@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -22,7 +23,8 @@ class DocumentStore:
         self, embeddings: Embeddings, directory: Path, embedding_model: str
     ) -> None:
         # One collection per model: vectors from different models are not comparable.
-        model_name = embedding_model.rsplit("/", maxsplit=1)[-1]
+        # Chroma rejects some characters that model names use, such as ":".
+        model_name = re.sub(r"[^A-Za-z0-9.-]+", "-", embedding_model)
         self._chroma = Chroma(
             collection_name=f"documents-{model_name}",
             embedding_function=embeddings,
