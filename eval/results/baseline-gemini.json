@@ -1,0 +1,745 @@
+{
+  "settings": {
+    "provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "embedding_model": "gemini-embedding-2",
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "retrieval_k": 3
+  },
+  "chunks": {
+    "nist-ai-risk-framework.pdf": 150,
+    "nist-cloud-definition.pdf": 16,
+    "nist-cybersecurity-framework.pdf": 98
+  },
+  "metrics": {
+    "tune": {
+      "questions": 6,
+      "page": {
+        "hit@1": 0.833,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@10": 0.917
+      },
+      "evidence": {
+        "hit@1": 0.667,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@10": 0.833
+      }
+    },
+    "test": {
+      "questions": 8,
+      "page": {
+        "hit@1": 0.625,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "mrr@10": 0.812
+      },
+      "evidence": {
+        "hit@1": 0.375,
+        "hit@3": 0.75,
+        "hit@5": 1.0,
+        "mrr@10": 0.625
+      }
+    },
+    "follow_up": {
+      "questions": 5,
+      "page": {
+        "hit@1": 0.4,
+        "hit@3": 0.6,
+        "hit@5": 0.6,
+        "mrr@10": 0.467
+      },
+      "evidence": {
+        "hit@1": 0.4,
+        "hit@3": 0.6,
+        "hit@5": 0.6,
+        "mrr@10": 0.467
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "tune-1",
+      "split": "tune",
+      "question": "Which cloud service model lets the customer control the operating system but not the underlying infrastructure?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#5",
+        "nist-cybersecurity-framework.pdf#25"
+      ],
+      "reference": "Infrastructure as a Service (IaaS).",
+      "answer": "Based on the provided context, **Infrastructure as a Service (IaaS)** lets the consumer control operating systems, storage, and deployed applications (along with possible limited control of select networking components) without managing or controlling the underlying cloud infrastructure.",
+      "sources": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6"
+      ],
+      "seconds": 6.4
+    },
+    {
+      "id": "tune-2",
+      "split": "tune",
+      "question": "What kind of cloud is shared by several organizations with common concerns?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#5",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#2"
+      ],
+      "reference": "A community cloud.",
+      "answer": "Based on the provided context, a **community cloud** is provisioned for exclusive use by a specific community of consumers from organizations that have shared concerns (such as mission, security requirements, policy, and compliance considerations).",
+      "sources": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6"
+      ],
+      "seconds": 8.0
+    },
+    {
+      "id": "tune-3",
+      "split": "tune",
+      "question": "Which Cybersecurity Framework function covers restoring operations after an incident?",
+      "answerable": true,
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#28",
+        "nist-cybersecurity-framework.pdf#9",
+        "nist-cybersecurity-framework.pdf#9",
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#9",
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#10",
+        "nist-cybersecurity-framework.pdf#8",
+        "nist-cybersecurity-framework.pdf#9",
+        "nist-cybersecurity-framework.pdf#20"
+      ],
+      "reference": "RECOVER.",
+      "answer": "Based on the provided context, the **RECOVER (RC)** function covers restoring assets and operations affected by a cybersecurity incident.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#28",
+        "nist-cybersecurity-framework.pdf#9"
+      ],
+      "seconds": 6.7
+    },
+    {
+      "id": "tune-4",
+      "split": "tune",
+      "question": "What is the difference between a Current Profile and a Target Profile?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#38",
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-cybersecurity-framework.pdf#31",
+        "nist-cybersecurity-framework.pdf#12",
+        "nist-cybersecurity-framework.pdf#12",
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-cybersecurity-framework.pdf#16",
+        "nist-cybersecurity-framework.pdf#16",
+        "nist-cybersecurity-framework.pdf#31"
+      ],
+      "reference": "A Current Profile describes the outcomes achieved now; a Target Profile describes the desired outcomes. Both frameworks use these terms.",
+      "answer": "Based on the provided context, the differences are:\n\n* **Current Profile:** Specifies the Core outcomes that an organization is currently achieving (or attempting to achieve) and characterizes how or to what extent each outcome is currently being achieved. It indicates how things are presently being managed.\n* **Target Profile:** Specifies the desired outcomes that an organization has selected and prioritized to achieve its risk management objectives. It considers anticipated changes (such as new requirements, technology adoption, and threat intelligence trends) to reach the desired or target state.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#38"
+      ],
+      "seconds": 1.9
+    },
+    {
+      "id": "tune-5",
+      "split": "tune",
+      "question": "Which categories of AI bias has NIST identified?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#23",
+        "nist-ai-risk-framework.pdf#23",
+        "nist-ai-risk-framework.pdf#1",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#31",
+        "nist-ai-risk-framework.pdf#8",
+        "nist-ai-risk-framework.pdf#44",
+        "nist-ai-risk-framework.pdf#10"
+      ],
+      "reference": "Systemic, computational and statistical, and human-cognitive bias.",
+      "answer": "Based on the provided context, NIST has identified three major categories of AI bias:\n\n1. Systemic bias\n2. Computational and statistical bias\n3. Human-cognitive bias",
+      "sources": [
+        "nist-ai-risk-framework.pdf#23",
+        "nist-ai-risk-framework.pdf#1"
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "tune-6",
+      "split": "tune",
+      "question": "What is residual risk?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 2,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#21",
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-ai-risk-framework.pdf#9",
+        "nist-cybersecurity-framework.pdf#22",
+        "nist-ai-risk-framework.pdf#37",
+        "nist-cybersecurity-framework.pdf#30"
+      ],
+      "reference": "The risk remaining after risk treatment.",
+      "answer": "Based on the provided context, residual risk is defined as the risk remaining after risk treatment (Source: ISO GUIDE 73).",
+      "sources": [
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#35"
+      ],
+      "seconds": 6.9
+    },
+    {
+      "id": "tune-7",
+      "split": "tune",
+      "question": "What fines apply to organizations that do not follow the Cybersecurity Framework?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#6",
+        "nist-cybersecurity-framework.pdf#7",
+        "nist-cybersecurity-framework.pdf#7",
+        "nist-cybersecurity-framework.pdf#32",
+        "nist-cybersecurity-framework.pdf#2",
+        "nist-cybersecurity-framework.pdf#2",
+        "nist-cybersecurity-framework.pdf#9",
+        "nist-cybersecurity-framework.pdf#1"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "Based on the provided context, there is no mention of any fines that apply to organizations that do not follow the Cybersecurity Framework.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#6"
+      ],
+      "seconds": 0.6
+    },
+    {
+      "id": "tune-8",
+      "split": "tune",
+      "question": "How much does Amazon Web Services charge per gigabyte of storage?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#2",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#1",
+        "nist-cloud-definition.pdf#5",
+        "nist-cloud-definition.pdf#7"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "Based on the provided context, there is no mention of Amazon Web Services or its charges per gigabyte of storage.",
+      "sources": [
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#2"
+      ],
+      "seconds": 0.6
+    },
+    {
+      "id": "test-1",
+      "split": "test",
+      "question": "What does rapid elasticity mean in cloud computing?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#2",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#1"
+      ],
+      "reference": "Capabilities can be provisioned and released quickly, sometimes automatically, to scale with demand.",
+      "answer": "Rapid elasticity refers to capabilities that can be elastically provisioned and released—sometimes automatically—to scale rapidly outward and inward commensurate with demand. To the consumer, these available capabilities often appear to be unlimited and can be appropriated in any quantity at any time.",
+      "sources": [
+        "nist-cloud-definition.pdf#6"
+      ],
+      "seconds": 5.7
+    },
+    {
+      "id": "test-2",
+      "split": "test",
+      "question": "Who manages the servers and operating systems when a company uses SaaS?",
+      "answerable": true,
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "retrieved": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-cloud-definition.pdf#5",
+        "nist-cybersecurity-framework.pdf#18"
+      ],
+      "reference": "The provider; the consumer does not manage the underlying infrastructure.",
+      "answer": "Based on the provided context, the consumer does not manage or control the underlying cloud infrastructure, which includes servers and operating systems, when using SaaS (Software as a Service).",
+      "sources": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6"
+      ],
+      "seconds": 6.5
+    },
+    {
+      "id": "test-3",
+      "split": "test",
+      "question": "How does an organization at Tier 1 apply its cybersecurity risk strategy?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 4,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#12",
+        "nist-cybersecurity-framework.pdf#13",
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-cybersecurity-framework.pdf#31",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#13"
+      ],
+      "reference": "In an ad hoc manner, on an irregular, case-by-case basis.",
+      "answer": "Based on the provided context, the text does not explicitly detail how an organization at \"Tier 1\" applies its cybersecurity risk strategy, as the specific details provided for Tier 1 are cut off. However, the context notes that for lower tiers, cybersecurity is handled differently, such as sharing information on an informal basis and addressing risks on an irregular, case-by-case basis.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#30"
+      ],
+      "seconds": 0.7
+    },
+    {
+      "id": "test-4",
+      "split": "test",
+      "question": "What should be checked before restoring systems from backups?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#28",
+        "nist-cybersecurity-framework.pdf#28",
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#25",
+        "nist-ai-risk-framework.pdf#20",
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#26",
+        "nist-cloud-definition.pdf#3",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-ai-risk-framework.pdf#33"
+      ],
+      "reference": "The integrity of the backups and other restoration assets.",
+      "answer": "Based on the provided context, the integrity of backups and other restoration assets must be verified before using them for restoration (RC.RP-03).",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#28",
+        "nist-cybersecurity-framework.pdf#27"
+      ],
+      "seconds": 4.9
+    },
+    {
+      "id": "test-5",
+      "split": "test",
+      "question": "Which steps does an organization follow to create and use an Organizational Profile?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 4,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#12",
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-cybersecurity-framework.pdf#12",
+        "nist-cybersecurity-framework.pdf#12",
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-cybersecurity-framework.pdf#16",
+        "nist-cybersecurity-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#38",
+        "nist-cybersecurity-framework.pdf#31",
+        "nist-cybersecurity-framework.pdf#16"
+      ],
+      "reference": "Scope it, gather information, create it, analyze gaps and make an action plan, implement the plan and update the profile.",
+      "answer": "Based on the provided context, the steps for creating and using an Organizational Profile are:\n\n3. **Create the Organizational Profile:** Determine the types of information the Profile should include for selected CSF outcomes, document the needed information, consider the risk implications of the Current Profile to inform Target Profile planning and prioritization, and consider using a Community Profile as the basis for the Target Profile.\n4. **Analyze the gaps between the Current and Target Profiles, and create an action plan:** Conduct a gap analysis to identify and analyze differences, and develop a prioritized action plan (e.g., risk register, risk detail report, Plan of Action and Milestones [POA&M]) to address those gaps.\n5. **Implement the action plan, and update the Organizational Profile:** Follow the action plan to address the gaps, move the organization toward the Target Profile, and update the Profile. \n\n*(Note: An organization can repeat these steps as often as needed for continual improvement.)*",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#12",
+        "nist-cybersecurity-framework.pdf#11"
+      ],
+      "seconds": 3.3
+    },
+    {
+      "id": "test-6",
+      "split": "test",
+      "question": "When should the development or deployment of an AI system stop?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#45",
+        "nist-ai-risk-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#45",
+        "nist-ai-risk-framework.pdf#18",
+        "nist-ai-risk-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#18",
+        "nist-ai-risk-framework.pdf#43"
+      ],
+      "reference": "When it presents unacceptable negative risk levels, until the risks can be sufficiently managed.",
+      "answer": "Based on the provided context, development and deployment should cease in a safe manner when an AI system presents unacceptable negative risk levels—such as when significant negative impacts are imminent, severe harms are actually occurring, or catastrophic risks are present—until the risks can be sufficiently managed.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#45"
+      ],
+      "seconds": 7.1
+    },
+    {
+      "id": "test-7",
+      "split": "test",
+      "question": "How do transparency, explainability and interpretability differ?",
+      "answerable": true,
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#21",
+        "nist-ai-risk-framework.pdf#22",
+        "nist-ai-risk-framework.pdf#21",
+        "nist-ai-risk-framework.pdf#20",
+        "nist-ai-risk-framework.pdf#20",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#7",
+        "nist-ai-risk-framework.pdf#21",
+        "nist-ai-risk-framework.pdf#17"
+      ],
+      "reference": "Transparency answers what happened, explainability how a decision was made, interpretability why.",
+      "answer": "Based on the provided context, transparency, explainability, and interpretability are distinct characteristics that answer different questions regarding an AI system:\n\n* **Transparency** answers the question of \"what happened\" in the system.\n* **Explainability** answers the question of \"how\" a decision was made in the system.\n* **Interpretability** answers the question of \"why\" a decision was made by the system, along with its meaning or context to the user.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#21",
+        "nist-ai-risk-framework.pdf#22"
+      ],
+      "seconds": 1.2
+    },
+    {
+      "id": "test-8",
+      "split": "test",
+      "question": "Which common security concerns affect AI systems?",
+      "answerable": true,
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#20",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#44",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#44",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#20"
+      ],
+      "reference": "Adversarial examples, data poisoning, and exfiltration of models, training data or other intellectual property.",
+      "answer": "Based on the provided context, the common security concerns related to AI systems are:\n\n* Adversarial examples\n* Data poisoning\n* The exfiltration of models, training data, or other intellectual property through AI system endpoints",
+      "sources": [
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#20"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "test-9",
+      "split": "test",
+      "question": "Within how many hours must a cybersecurity incident be reported to NIST?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#32",
+        "nist-cybersecurity-framework.pdf#3",
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#26",
+        "nist-cybersecurity-framework.pdf#1",
+        "nist-cybersecurity-framework.pdf#9",
+        "nist-cybersecurity-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#1",
+        "nist-cybersecurity-framework.pdf#6"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "Based on the provided context, there is no mention of a specific timeframe or requirement for reporting a cybersecurity incident to NIST within a certain number of hours.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#32",
+        "nist-cybersecurity-framework.pdf#3",
+        "nist-cybersecurity-framework.pdf#27"
+      ],
+      "seconds": 5.2
+    },
+    {
+      "id": "test-10",
+      "split": "test",
+      "question": "Which programming languages are recommended for building trustworthy AI systems?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#19",
+        "nist-ai-risk-framework.pdf#18",
+        "nist-ai-risk-framework.pdf#18",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#20",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#21",
+        "nist-ai-risk-framework.pdf#21"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "Based on the provided context, there is no mention of recommended programming languages for building trustworthy AI systems.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#17",
+        "nist-ai-risk-framework.pdf#19"
+      ],
+      "seconds": 0.7
+    },
+    {
+      "id": "test-11",
+      "split": "test",
+      "question": "How many people work at NIST?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-cloud-definition.pdf#2",
+        "nist-cybersecurity-framework.pdf#3",
+        "nist-ai-risk-framework.pdf#2",
+        "nist-cloud-definition.pdf#3",
+        "nist-cybersecurity-framework.pdf#32",
+        "nist-ai-risk-framework.pdf#48",
+        "nist-ai-risk-framework.pdf#1",
+        "nist-cybersecurity-framework.pdf#1",
+        "nist-ai-risk-framework.pdf#8",
+        "nist-cybersecurity-framework.pdf#2"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "Based on the provided context, there is no mention of the number of people who work at NIST.",
+      "sources": [
+        "nist-cloud-definition.pdf#2",
+        "nist-cybersecurity-framework.pdf#3",
+        "nist-ai-risk-framework.pdf#2"
+      ],
+      "seconds": 0.9
+    },
+    {
+      "id": "test-12",
+      "split": "test",
+      "question": "Which AI systems does the European Union AI Act classify as high-risk?",
+      "answerable": false,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#43",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-ai-risk-framework.pdf#42",
+        "nist-ai-risk-framework.pdf#41",
+        "nist-ai-risk-framework.pdf#11",
+        "nist-ai-risk-framework.pdf#15",
+        "nist-ai-risk-framework.pdf#17"
+      ],
+      "reference": "Not in the documents.",
+      "answer": "Based on the provided context, there is no mention of the European Union AI Act or its classification of high-risk AI systems. Therefore, the answer is not in the context.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#13",
+        "nist-ai-risk-framework.pdf#6"
+      ],
+      "seconds": 0.5
+    },
+    {
+      "id": "follow-1",
+      "split": "follow_up",
+      "question": "What does the customer control there?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-ai-risk-framework.pdf#29",
+        "nist-ai-risk-framework.pdf#33",
+        "nist-ai-risk-framework.pdf#22",
+        "nist-ai-risk-framework.pdf#26",
+        "nist-ai-risk-framework.pdf#46",
+        "nist-cybersecurity-framework.pdf#2",
+        "nist-cybersecurity-framework.pdf#10",
+        "nist-cloud-definition.pdf#6"
+      ],
+      "reference": "The deployed applications and possibly configuration settings of the hosting environment.",
+      "answer": "Based on the provided context, regarding Platform as a Service (PaaS), the consumer has control over the deployed applications and possibly configuration settings for the application-hosting environment, while not managing or controlling the underlying cloud infrastructure (such as the network, servers, operating systems, or storage).",
+      "sources": [
+        "nist-cloud-definition.pdf#7",
+        "nist-cloud-definition.pdf#6",
+        "nist-ai-risk-framework.pdf#29"
+      ],
+      "seconds": 1.8
+    },
+    {
+      "id": "follow-2",
+      "split": "follow_up",
+      "question": "Can an organization reuse it for its own goals?",
+      "answerable": true,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#7",
+        "nist-ai-risk-framework.pdf#7",
+        "nist-ai-risk-framework.pdf#17",
+        "nist-cloud-definition.pdf#5",
+        "nist-ai-risk-framework.pdf#21",
+        "nist-ai-risk-framework.pdf#6",
+        "nist-cybersecurity-framework.pdf#7",
+        "nist-ai-risk-framework.pdf#42",
+        "nist-cloud-definition.pdf#7",
+        "nist-ai-risk-framework.pdf#22"
+      ],
+      "reference": "Yes, as the basis for its own Target Profile.",
+      "answer": "Based on the provided context, there is no mention of a \"Community Profile\" or whether an organization can reuse it for its own goals.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#7",
+        "nist-ai-risk-framework.pdf#17"
+      ],
+      "seconds": 5.5
+    },
+    {
+      "id": "follow-3",
+      "split": "follow_up",
+      "question": "Does it stay the same over time?",
+      "answerable": true,
+      "page_rank": null,
+      "evidence_rank": null,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-ai-risk-framework.pdf#33",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-ai-risk-framework.pdf#34",
+        "nist-ai-risk-framework.pdf#34",
+        "nist-cybersecurity-framework.pdf#30",
+        "nist-ai-risk-framework.pdf#7",
+        "nist-ai-risk-framework.pdf#43"
+      ],
+      "reference": "No, it is likely to change as AI systems, policies and norms evolve.",
+      "answer": "Based on the provided context, there is no mention of whether risk tolerance stays the same over time.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-ai-risk-framework.pdf#33",
+        "nist-cybersecurity-framework.pdf#29"
+      ],
+      "seconds": 2.0
+    },
+    {
+      "id": "follow-4",
+      "split": "follow_up",
+      "question": "When are they revised?",
+      "answerable": true,
+      "page_rank": 3,
+      "evidence_rank": 3,
+      "retrieved": [
+        "nist-ai-risk-framework.pdf#3",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#14",
+        "nist-ai-risk-framework.pdf#34",
+        "nist-ai-risk-framework.pdf#40",
+        "nist-ai-risk-framework.pdf#14",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-ai-risk-framework.pdf#7",
+        "nist-ai-risk-framework.pdf#33"
+      ],
+      "reference": "In their own time frames, with new guides added as needed.",
+      "answer": "Based on the provided context, the guides are revised in their own time frames.",
+      "sources": [
+        "nist-ai-risk-framework.pdf#3",
+        "nist-cybersecurity-framework.pdf#29",
+        "nist-cybersecurity-framework.pdf#14"
+      ],
+      "seconds": 0.6
+    },
+    {
+      "id": "follow-5",
+      "split": "follow_up",
+      "question": "Does it include finding the root cause?",
+      "answerable": true,
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "retrieved": [
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#26",
+        "nist-cybersecurity-framework.pdf#10",
+        "nist-cybersecurity-framework.pdf#20",
+        "nist-ai-risk-framework.pdf#35",
+        "nist-ai-risk-framework.pdf#30",
+        "nist-ai-risk-framework.pdf#33",
+        "nist-ai-risk-framework.pdf#7",
+        "nist-cybersecurity-framework.pdf#5",
+        "nist-cybersecurity-framework.pdf#27"
+      ],
+      "reference": "Yes, analysis establishes what took place and the root cause of the incident.",
+      "answer": "Based on the provided context, the text mentions \"the root cause of the incident\" in relation to investigation records (RS.AN-06), but does not state whether the function includes finding the root cause.",
+      "sources": [
+        "nist-cybersecurity-framework.pdf#27",
+        "nist-cybersecurity-framework.pdf#26",
+        "nist-cybersecurity-framework.pdf#10"
+      ],
+      "seconds": 0.5
+    }
+  ]
+}

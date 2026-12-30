@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Document Analyzer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" /></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="icon-gear" viewBox="0 0 24 24">
+        <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37 1 .608 2.296.07 2.572-1.065z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" /></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" /></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16" /></symbol>
+    </svg>
+
+    <aside id="library" aria-label="Documents">
+      <p class="brand">Document Analyzer</p>
+      <button id="new-chat">
+        <svg><use href="#icon-plus" /></svg>
+        New chat
+      </button>
+      <h1>Documents</h1>
+      <ul id="documents" aria-label="Search in"></ul>
+      <ul id="uploads" aria-label="Uploads" aria-live="polite"></ul>
+      <label class="add">
+        <svg><use href="#icon-plus" /></svg>
+        <span>Add PDF</span>
+        <small>or drag a file here</small>
+        <input id="file" type="file" accept="application/pdf" multiple />
+      </label>
+      <div class="tools">
+        <button id="open-settings" aria-label="Settings" title="Settings">
+          <svg><use href="#icon-gear" /></svg>
+          <span id="model-name"></span>
+        </button>
+        <button id="theme" type="button"><svg><use href="#icon-moon" /></svg></button>
+      </div>
+    </aside>
+    <div id="backdrop"></div>
+
+    <main>
+      <button id="open-library" aria-label="Open documents">
+        <svg><use href="#icon-menu" /></svg>
+      </button>
+
+      <div id="scroll">
+        <section id="welcome">
+          <h2>Ask your documents</h2>
+          <p id="welcome-text"></p>
+          <button id="welcome-upload" class="link">Choose a PDF</button>
+        </section>
+        <div id="messages" role="log" aria-live="polite"></div>
+      </div>
+
+      <form id="ask">
+        <p id="error" role="alert"></p>
+        <div class="composer">
+          <button id="attach" type="button" aria-label="Add PDF">
+            <svg><use href="#icon-plus" /></svg>
+          </button>
+          <textarea id="question" rows="1" aria-label="Question"></textarea>
+          <button id="send" aria-label="Send question">
+            <svg><use href="#icon-send" /></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <section id="viewer" aria-label="Cited page" hidden>
+      <header>
+        <p id="viewer-title"></p>
+        <button id="close-viewer" aria-label="Close page">
+          <svg><use href="#icon-close" /></svg>
+        </button>
+      </header>
+      <div id="viewer-scroll" tabindex="0">
+        <p id="viewer-status" role="status"></p>
+        <img id="page-image" alt="" hidden />
+      </div>
+    </section>
+
+    <div id="drop-overlay" aria-hidden="true">Drop to add</div>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title">Answering model</h2>
+        <fieldset id="providers" aria-label="Provider"></fieldset>
+        <div id="key" hidden>
+          <label for="api-key">API key</label>
+          <div>
+            <input id="api-key" type="password" autocomplete="off" />
+            <button id="use-key" type="button">Use key</button>
+          </div>
+          <p id="key-status" role="status"></p>
+        </div>
+        <fieldset id="models" aria-label="Model"></fieldset>
+        <label id="custom">
+          Or type a model name
+          <input
+            id="custom-model"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            pattern="[A-Za-z0-9_.:\/\-]{1,100}"
+          />
+        </label>
+        <p id="settings-note"></p>
+        <div class="actions">
+          <button value="cancel" formnovalidate>Cancel</button>
+          <button id="save-settings" value="save" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <h2 id="confirm-title">Delete this document?</h2>
+        <p id="confirm-name"></p>
+        <div class="actions">
+          <button value="cancel">Cancel</button>
+          <button value="delete" class="danger">Delete</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

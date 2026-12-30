@@ -1,0 +1,557 @@
+[
+  {
+    "id": "tune-1",
+    "split": "tune",
+    "question": "Which cloud service model lets the customer control the operating system but not the underlying infrastructure?",
+    "reference": "Infrastructure as a Service (IaaS).",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 7,
+        "evidence": "has control over operating systems, storage, and deployed applications"
+      }
+    ]
+  },
+  {
+    "id": "tune-2",
+    "split": "tune",
+    "question": "What kind of cloud is shared by several organizations with common concerns?",
+    "reference": "A community cloud.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 7,
+        "evidence": "exclusive use by a specific community of consumers from organizations that have shared concerns"
+      }
+    ]
+  },
+  {
+    "id": "tune-3",
+    "split": "tune",
+    "question": "Which Cybersecurity Framework function covers restoring operations after an incident?",
+    "reference": "RECOVER.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 9,
+        "evidence": "Assets and operations affected by a cybersecurity incident are restored"
+      },
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 27,
+        "evidence": "Assets and operations affected by a cybersecurity incident are restored"
+      }
+    ]
+  },
+  {
+    "id": "tune-4",
+    "split": "tune",
+    "question": "What is the difference between a Current Profile and a Target Profile?",
+    "reference": "A Current Profile describes the outcomes achieved now; a Target Profile describes the desired outcomes. Both frameworks use these terms.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 11,
+        "evidence": "specifies the Core outcomes that an organization is currently achieving"
+      },
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 31,
+        "evidence": "specifies the Core outcomes that an organization is currently achieving"
+      },
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 38,
+        "evidence": "descriptions of either the current state or the desired"
+      }
+    ]
+  },
+  {
+    "id": "tune-5",
+    "split": "tune",
+    "question": "Which categories of AI bias has NIST identified?",
+    "reference": "Systemic, computational and statistical, and human-cognitive bias.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 23,
+        "evidence": "systemic, computational and statistical, and human-cognitive"
+      }
+    ]
+  },
+  {
+    "id": "tune-6",
+    "split": "tune",
+    "question": "What is residual risk?",
+    "reference": "The risk remaining after risk treatment.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 13,
+        "evidence": "defined as risk remaining after risk treatment"
+      },
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 37,
+        "evidence": "Negative residual risks (defined as the sum of all unmitigated risks)"
+      }
+    ]
+  },
+  {
+    "id": "tune-7",
+    "split": "tune",
+    "question": "What fines apply to organizations that do not follow the Cybersecurity Framework?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "tune-8",
+    "split": "tune",
+    "question": "How much does Amazon Web Services charge per gigabyte of storage?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "tune-9",
+    "split": "tune",
+    "question": "Is it enough to make backups, or do they also have to be tested?",
+    "reference": "They must be created, protected, maintained and tested.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 25,
+        "evidence": "Backups of data are created, protected, maintained, and tested"
+      }
+    ]
+  },
+  {
+    "id": "tune-10",
+    "split": "tune",
+    "question": "Who is ultimately accountable for security problems in a company?",
+    "reference": "Organizational leadership is responsible and accountable for cybersecurity risk.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 22,
+        "evidence": "Organizational leadership is responsible and accountable for cybersecurity risk"
+      }
+    ]
+  },
+  {
+    "id": "tune-11",
+    "split": "tune",
+    "question": "Do supplier risk plans still matter once the contract is over?",
+    "reference": "Yes, they include provisions for activities after the partnership or service agreement ends.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 23,
+        "evidence": "provisions for activities that occur after the conclusion of a partnership or service agreement"
+      }
+    ]
+  },
+  {
+    "id": "tune-12",
+    "split": "tune",
+    "question": "How do the most mature organizations use past experience to improve their security?",
+    "reference": "They adapt practices based on previous and current activities, including lessons learned and predictive indicators (Tier 4, Adaptive).",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 30,
+        "evidence": "including lessons learned and predictive indicators"
+      }
+    ]
+  },
+  {
+    "id": "tune-13",
+    "split": "tune",
+    "question": "Should a company watch what its staff do on its systems?",
+    "reference": "Yes, personnel activity and technology usage are monitored to find potentially adverse events.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 26,
+        "evidence": "Personnel activity and technology usage are monitored"
+      }
+    ]
+  },
+  {
+    "id": "tune-14",
+    "split": "tune",
+    "question": "Is testing an AI model in the lab enough to know its risks?",
+    "reference": "No, laboratory measurements may differ from risks that emerge in operational, real-world settings.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 11,
+        "evidence": "these measurements may differ from risks that emerge in operational, real-world settings"
+      }
+    ]
+  },
+  {
+    "id": "tune-15",
+    "split": "tune",
+    "question": "Does every AI system need a person supervising it?",
+    "reference": "No, some may not require human oversight, while others specifically do.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 45,
+        "evidence": "Some AI systems may not require human oversight"
+      }
+    ]
+  },
+  {
+    "id": "tune-16",
+    "split": "tune",
+    "question": "Can a private cloud be run by an outside company?",
+    "reference": "Yes, it may be owned, managed and operated by a third party.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 7,
+        "evidence": "exclusive use by a single organization comprising multiple consumers"
+      }
+    ]
+  },
+  {
+    "id": "tune-17",
+    "split": "tune",
+    "question": "How long does it take to get certified in the Cybersecurity Framework?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "tune-18",
+    "split": "tune",
+    "question": "What is the capital of Peru?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "test-1",
+    "split": "test",
+    "question": "What does rapid elasticity mean in cloud computing?",
+    "reference": "Capabilities can be provisioned and released quickly, sometimes automatically, to scale with demand.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 6,
+        "evidence": "Capabilities can be elastically provisioned and released"
+      }
+    ]
+  },
+  {
+    "id": "test-2",
+    "split": "test",
+    "question": "Who manages the servers and operating systems when a company uses SaaS?",
+    "reference": "The provider; the consumer does not manage the underlying infrastructure.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 6,
+        "evidence": "operating systems, storage, or even individual application capabilities"
+      }
+    ]
+  },
+  {
+    "id": "test-3",
+    "split": "test",
+    "question": "How does an organization at Tier 1 apply its cybersecurity risk strategy?",
+    "reference": "In an ad hoc manner, on an irregular, case-by-case basis.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 29,
+        "evidence": "is managed in an ad hoc manner"
+      }
+    ]
+  },
+  {
+    "id": "test-4",
+    "split": "test",
+    "question": "What should be checked before restoring systems from backups?",
+    "reference": "The integrity of the backups and other restoration assets.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 28,
+        "evidence": "The integrity of backups and other restoration assets is verified"
+      }
+    ]
+  },
+  {
+    "id": "test-5",
+    "split": "test",
+    "question": "Which steps does an organization follow to create and use an Organizational Profile?",
+    "reference": "Scope it, gather information, create it, analyze gaps and make an action plan, implement the plan and update the profile.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 12,
+        "evidence": "Scope the Organizational Profile"
+      }
+    ]
+  },
+  {
+    "id": "test-6",
+    "split": "test",
+    "question": "When should the development or deployment of an AI system stop?",
+    "reference": "When it presents unacceptable negative risk levels, until the risks can be sufficiently managed.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 13,
+        "evidence": "development and deployment should cease in a safe manner"
+      }
+    ]
+  },
+  {
+    "id": "test-7",
+    "split": "test",
+    "question": "How do transparency, explainability and interpretability differ?",
+    "reference": "Transparency answers what happened, explainability how a decision was made, interpretability why.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 22,
+        "evidence": "Transparency can answer the question of"
+      }
+    ]
+  },
+  {
+    "id": "test-8",
+    "split": "test",
+    "question": "Which common security concerns affect AI systems?",
+    "reference": "Adversarial examples, data poisoning, and exfiltration of models, training data or other intellectual property.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 20,
+        "evidence": "Common security concerns relate to adversarial examples, data poisoning"
+      }
+    ]
+  },
+  {
+    "id": "test-9",
+    "split": "test",
+    "question": "Within how many hours must a cybersecurity incident be reported to NIST?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "test-10",
+    "split": "test",
+    "question": "Which programming languages are recommended for building trustworthy AI systems?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "test-11",
+    "split": "test",
+    "question": "How many people work at NIST?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "test-12",
+    "split": "test",
+    "question": "Which AI systems does the European Union AI Act classify as high-risk?",
+    "reference": "Not in the documents.",
+    "relevant": []
+  },
+  {
+    "id": "follow-1",
+    "split": "follow_up",
+    "question": "What does the customer control there?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is Platform as a Service?"
+      },
+      {
+        "role": "assistant",
+        "content": "A cloud service model where the consumer deploys applications onto the provider's infrastructure."
+      }
+    ],
+    "reference": "The deployed applications and possibly configuration settings of the hosting environment.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 7,
+        "evidence": "has control over the deployed applications and possibly configuration settings"
+      }
+    ]
+  },
+  {
+    "id": "follow-2",
+    "split": "follow_up",
+    "question": "Can an organization reuse it for its own goals?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is a Community Profile?"
+      },
+      {
+        "role": "assistant",
+        "content": "A baseline of cybersecurity outcomes shared by a number of organizations."
+      }
+    ],
+    "reference": "Yes, as the basis for its own Target Profile.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 11,
+        "evidence": "use a Community Profile as the basis for its own Target Profile"
+      },
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 31,
+        "evidence": "use a Community Profile as the basis for its own Target Profile"
+      },
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 12,
+        "evidence": "consider using a Community Profile as the basis for the Target Profile"
+      }
+    ]
+  },
+  {
+    "id": "follow-3",
+    "split": "follow_up",
+    "question": "Does it stay the same over time?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is risk tolerance in the AI framework?"
+      },
+      {
+        "role": "assistant",
+        "content": "The readiness of an organization or AI actor to bear risk in order to achieve its objectives."
+      }
+    ],
+    "reference": "No, it is likely to change as AI systems, policies and norms evolve.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 12,
+        "evidence": "likely to change over time as AI systems, policies, and norms evolve"
+      }
+    ]
+  },
+  {
+    "id": "follow-4",
+    "split": "follow_up",
+    "question": "When are they revised?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What are the Quick-Start Guides?"
+      },
+      {
+        "role": "assistant",
+        "content": "Brief documents on specific topics that help an organization implement the Cybersecurity Framework."
+      }
+    ],
+    "reference": "In their own time frames, with new guides added as needed.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 14,
+        "evidence": "The guides are revised in their own time frames"
+      }
+    ]
+  },
+  {
+    "id": "follow-5",
+    "split": "follow_up",
+    "question": "Does it include finding the root cause?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Which function deals with a detected cybersecurity incident?"
+      },
+      {
+        "role": "assistant",
+        "content": "The RESPOND function."
+      }
+    ],
+    "reference": "Yes, analysis establishes what took place and the root cause of the incident.",
+    "relevant": [
+      {
+        "document": "nist-cybersecurity-framework.pdf",
+        "page": 27,
+        "evidence": "the root cause of the incident"
+      }
+    ]
+  },
+  {
+    "id": "follow-6",
+    "split": "follow_up",
+    "question": "What is residual risk?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is Platform as a Service?"
+      },
+      {
+        "role": "assistant",
+        "content": "A cloud service model where the consumer deploys applications onto the provider's infrastructure."
+      }
+    ],
+    "reference": "The risk remaining after risk treatment.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 13,
+        "evidence": "defined as risk remaining after risk treatment"
+      },
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 37,
+        "evidence": "Negative residual risks (defined as the sum of all unmitigated risks)"
+      }
+    ]
+  },
+  {
+    "id": "follow-7",
+    "split": "follow_up",
+    "question": "What kind of cloud is shared by several organizations with common concerns?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Which function deals with a detected cybersecurity incident?"
+      },
+      {
+        "role": "assistant",
+        "content": "The RESPOND function."
+      }
+    ],
+    "reference": "A community cloud.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 7,
+        "evidence": "exclusive use by a specific community of consumers from organizations that have shared concerns"
+      }
+    ]
+  },
+  {
+    "id": "follow-8",
+    "split": "follow_up",
+    "question": "What is the capital of Peru?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is a Community Profile?"
+      },
+      {
+        "role": "assistant",
+        "content": "A baseline of cybersecurity outcomes shared by a number of organizations."
+      }
+    ],
+    "reference": "Not in the documents.",
+    "relevant": []
+  }
+]
