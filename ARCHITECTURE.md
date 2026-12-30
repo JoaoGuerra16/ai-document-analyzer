@@ -16,7 +16,7 @@ reranking and hybrid search.
 |---|---|---|
 | 1. Run | Merged history, dependencies, model, HTTP errors | Done; checked by hand against the real Gemini API |
 | 2. Structure | Settings, components, page metadata, hash IDs, tests | Done |
-| 3. Measure | Evaluation set and script | Planned |
+| 3. Measure | Evaluation set, script and baseline; Ollama as a second provider | Done; results in `eval/README.md` |
 | 4. Improve RAG | Threshold, citations, refusal; prefixes and query rewriting if they measure better | Planned |
 | 5. Present | List and delete documents, web page, README | Planned |
 
@@ -28,7 +28,7 @@ Update this table and move content from "Target" to "Current" as each stage land
 app/
 ├── main.py           app, logging, error mapping
 ├── config.py         settings, read from the environment and .env
-├── dependencies.py   creates and connects objects
+├── dependencies.py   creates and connects objects; chooses Gemini or Ollama
 ├── schemas.py        requests and responses
 ├── errors.py         InvalidDocumentError (422), ProviderError (503)
 ├── api/              documents, chat
@@ -75,8 +75,13 @@ Accepted for the target; implemented only where "Status" says so.
 **Keep LangChain, with the RAG flow in plain Python.** It already provides interfaces
 for chat models and embeddings, so we write none of our own. Cost: a large dependency.
 
+**Gemini or Ollama, chosen by `PROVIDER`.** Gemini needs no local resources; Ollama has
+no quota and keeps documents on the machine. Only two functions in `dependencies.py`
+differ. Cost: results and thresholds do not carry over from one to the other.
+
 **One `DocumentStore` for Chroma.** Upload and search share the same collection
-settings, and the rest of the code does not depend on Chroma. Cost: replacing Chroma means rewriting this class.
+settings, and the rest of the code does not depend on Chroma. Cost: replacing Chroma
+means rewriting this class.
 
 **Split by page.** Gives exact page citations. Cost: sentences that cross a page break
 are cut.
@@ -102,6 +107,8 @@ step, no CORS.
 
 - Scanned PDFs are not supported.
 - Listing documents reads the metadata of every chunk; fine at this scale.
+- The Gemini free tier allows 100 embeddings per minute, one per chunk. Uploading a
+  document with more than 100 chunks fails with 503. Ollama has no such limit.
 - The Gemini free tier uses submitted content to improve Google products. Use public
   documents only.
 - `sources` lists every retrieved page, including pages the answer did not use.

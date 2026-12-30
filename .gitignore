@@ -7,6 +7,9 @@ __pycache__/
 # Secrets
 .env
 
+# Embeddings reused between evaluation runs
+eval/.cache/
+
 # Local vector database
 chroma_data/
 
