@@ -18,14 +18,14 @@ Vectors are cached in `.cache/`, so later runs are faster.
   [SP 800-145](https://doi.org/10.6028/NIST.SP.800-145),
   [CSWP 29](https://doi.org/10.6028/NIST.CSWP.29) and
   [AI 100-1](https://doi.org/10.6028/NIST.AI.100-1).
-- **Questions:** 35, each with a reference answer. Answerable questions list the pages
+- **Questions:** 38, each with a reference answer. Answerable questions list the pages
   that contain the answer and a phrase that proves it. A test checks every phrase.
 
 | Split | Answerable | Not in the documents | Use |
 |---|---|---|---|
 | `tune` | 14 | 4 | Choose settings such as the threshold |
 | `test` | 8 | 4 | Report results; never used to choose settings |
-| `follow_up` | 5 | 0 | Develop and judge query rewriting; not an independent test |
+| `follow_up` | 7 | 1 | Develop and judge query rewriting; not an independent test |
 
 ## Metrics
 
@@ -50,10 +50,10 @@ stage 4 changes, but with the more reliable index, so that only the changes diff
 |---|---|---|
 | `tune` evidence hit@3 | 0.79 | 0.79 |
 | `test` evidence hit@3 | 0.75 | 0.75 |
-| `follow_up` evidence hit@3 | 0.80 | 1.00 |
-| `follow_up` evidence MRR@10 | 0.70 | 0.80 |
-| Shown sources that are annotated pages | 25 of 66 | 21 of 26 |
-| Sources shown for questions without an answer | 21 | 0 |
+| `follow_up` evidence hit@3 | 0.86 | 1.00 |
+| `follow_up` evidence MRR@10 | 0.79 | 0.93 |
+| Shown sources that are annotated pages | 28 of 70 | 23 of 28 |
+| Sources shown for questions without an answer | 24 | 0 |
 
 Manual review of the answers:
 
@@ -61,8 +61,8 @@ Manual review of the answers:
 |---|---|---|
 | `tune`, answerable (14) | 11 correct, 1 partial, 1 unsupported, 1 refused | 11 correct, 1 partial, 2 refused |
 | `test`, answerable (8) | 6 correct, 1 partial, 1 refused | 5 correct, 1 partial, 2 refused |
-| `follow_up` (5) | 3 correct, 1 unsupported, 1 wrong | 3 correct, 1 partial, 1 refused |
-| Not in the documents (8) | 8 refused | 8 refused |
+| `follow_up` (7) | 5 correct, 1 unsupported, 1 wrong | 5 correct, 1 partial, 1 refused |
+| Not in the documents (9) | 9 refused | 9 refused |
 
 What this shows:
 
@@ -71,6 +71,10 @@ What this shows:
 - Sources became useful: most cited pages are the annotated ones.
 - Rewriting helps retrieval, but can lose detail: in `follow-1` it dropped the name of
   the service model, and the answer mixed two models.
+- Three `follow_up` questions change the subject. They were added after the web page
+  showed that the first rewrite prompt could replace a new question with the previous one.
+  On 19 clear questions after unrelated conversations, the final prompt left 18
+  unchanged; the version without examples left 5.
 - The threshold only stops questions far from the documents, such as `tune-18`.
 - `test-3` still fails because the right chunk is not among the first three.
 

@@ -485,5 +485,73 @@
         "evidence": "the root cause of the incident"
       }
     ]
+  },
+  {
+    "id": "follow-6",
+    "split": "follow_up",
+    "question": "What is residual risk?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is Platform as a Service?"
+      },
+      {
+        "role": "assistant",
+        "content": "A cloud service model where the consumer deploys applications onto the provider's infrastructure."
+      }
+    ],
+    "reference": "The risk remaining after risk treatment.",
+    "relevant": [
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 13,
+        "evidence": "defined as risk remaining after risk treatment"
+      },
+      {
+        "document": "nist-ai-risk-framework.pdf",
+        "page": 37,
+        "evidence": "Negative residual risks (defined as the sum of all unmitigated risks)"
+      }
+    ]
+  },
+  {
+    "id": "follow-7",
+    "split": "follow_up",
+    "question": "What kind of cloud is shared by several organizations with common concerns?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Which function deals with a detected cybersecurity incident?"
+      },
+      {
+        "role": "assistant",
+        "content": "The RESPOND function."
+      }
+    ],
+    "reference": "A community cloud.",
+    "relevant": [
+      {
+        "document": "nist-cloud-definition.pdf",
+        "page": 7,
+        "evidence": "exclusive use by a specific community of consumers from organizations that have shared concerns"
+      }
+    ]
+  },
+  {
+    "id": "follow-8",
+    "split": "follow_up",
+    "question": "What is the capital of Peru?",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is a Community Profile?"
+      },
+      {
+        "role": "assistant",
+        "content": "A baseline of cybersecurity outcomes shared by a number of organizations."
+      }
+    ],
+    "reference": "Not in the documents.",
+    "relevant": []
   }
 ]

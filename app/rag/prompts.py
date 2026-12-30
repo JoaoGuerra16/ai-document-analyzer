@@ -22,19 +22,32 @@ Excerpts:
     ]
 ).partial(not_found=NOT_FOUND)
 
+EXAMPLE_CONVERSATION = """\
+Conversation:
+user: What is a lease?
+assistant: A contract to use a property. [1]"""
+
 REWRITE_PROMPT = ChatPromptTemplate.from_messages(
     [
         (
             "system",
             """\
-Rewrite the last question so it can be understood without the conversation.
-Replace words such as "it", "they" or "there" with what they refer to.
-If it is already clear, repeat it unchanged. Keep its language. Do not answer it.
-Reply only with the question.
+You prepare questions for a search engine. You receive a conversation and a new question.
 
-Conversation:
-{history}""",
+- If the new question depends on the conversation, rewrite it so it can be understood
+  alone: replace words such as "it", "they" or "there" with the name they refer to.
+- If the new question is already clear or is about another subject, repeat it exactly.
+
+Keep the language of the new question. Do not answer it. Reply only with the question.""",
         ),
-        ("human", "{question}"),
+        # Without these examples, small models also rewrite questions that are clear.
+        ("human", f"{EXAMPLE_CONVERSATION}\n\nNew question: How long does it last?"),
+        ("ai", "How long does a lease last?"),
+        (
+            "human",
+            f"{EXAMPLE_CONVERSATION}\n\nNew question: Who approves the annual budget?",
+        ),
+        ("ai", "Who approves the annual budget?"),
+        ("human", "Conversation:\n{history}\n\nNew question: {question}"),
     ]
 )
