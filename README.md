@@ -4,7 +4,7 @@ Ask questions about your PDFs and get answers that cite the page they come from.
 documents do not contain the answer, the app says so.
 
 A small retrieval-augmented generation (RAG) project in Python. It runs with Google Gemini
-or fully on your machine with Ollama.
+or fully on your machine with Ollama, and Anthropic's Claude can also write the answers.
 
 ## Features
 
