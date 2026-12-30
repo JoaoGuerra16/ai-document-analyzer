@@ -24,7 +24,7 @@ def use_store(store, llm):
             _env_file=None, gemini_api_key="test", max_upload_bytes=MAX_UPLOAD_BYTES
         ),
         get_ingestion_service: lambda: IngestionService(store, 1000, 200),
-        get_rag_service: lambda: RAGService(llm, store, k=3),
+        get_rag_service: lambda: RAGService(llm, store, k=3, min_similarity=-1),
     }
 
 
@@ -55,16 +55,21 @@ def test_upload_then_ask(client):
         json={
             "question": "The deadline is 30 days",
             "document_id": document["document_id"],
-            "history": [{"role": "user", "content": "Hello"}],
         },
     )
 
     assert response.status_code == 200
-    assert response.json()["answer"] == "The deadline is 30 days."
-    assert response.json()["sources"][0] == {
-        "document_id": document["document_id"],
-        "filename": "contract.pdf",
-        "page": 2,
+    assert response.json() == {
+        "answer": "The deadline is 30 days [1].",
+        "found": True,
+        "sources": [
+            {
+                "number": 1,
+                "document_id": document["document_id"],
+                "filename": "contract.pdf",
+                "page": 2,
+            }
+        ],
     }
 
 

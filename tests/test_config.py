@@ -38,8 +38,11 @@ def test_provider_selects_the_models(provider, key, llm, embeddings):
     assert type(create_embeddings(settings)).__name__ == embeddings
 
 
-def test_model_can_be_overridden():
-    settings = Settings(_env_file=None, provider="ollama", llm_model="qwen3:8b")
+def test_provider_defaults_can_be_overridden():
+    settings = Settings(
+        _env_file=None, provider="ollama", llm_model="qwen3:8b", min_similarity=0
+    )
 
     assert settings.llm_model == "qwen3:8b"
+    assert settings.min_similarity == 0
     assert settings.embedding_model == "embeddinggemma"

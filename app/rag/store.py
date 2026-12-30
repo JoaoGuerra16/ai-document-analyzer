@@ -29,6 +29,9 @@ class DocumentStore:
             collection_name=f"documents-{model_name}",
             embedding_function=embeddings,
             persist_directory=str(directory),
+            # Chroma's search is approximate. With the default ef_search (100) it
+            # sometimes missed the best chunk, even with only a few hundred.
+            collection_configuration={"hnsw": {"space": "cosine", "ef_search": 500}},
         )
 
     def find(self, document_id: str) -> StoredDocument | None:
@@ -65,11 +68,21 @@ class DocumentStore:
         return StoredDocument(document_id, filename, len(chunks))
 
     def search(
-        self, question: str, k: int, document_id: str | None = None
+        self,
+        question: str,
+        k: int,
+        document_id: str | None = None,
+        min_similarity: float = -1.0,
     ) -> list[Document]:
-        """Return the k nearest chunks, optionally from a single document."""
+        """Return up to k chunks, nearest first, with at least the given similarity.
+
+        Similarity is the cosine, from -1 to 1. Chroma returns 1 minus that value.
+        """
         where = {"document_id": document_id} if document_id else None
         try:
-            return self._chroma.similarity_search(question, k=k, filter=where)
+            found = self._chroma.similarity_search_with_score(
+                question, k=k, filter=where
+            )
         except Exception as e:
             raise ProviderError("The documents could not be searched.") from e
+        return [chunk for chunk, distance in found if 1 - distance >= min_similarity]

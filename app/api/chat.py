@@ -21,8 +21,10 @@ def ask_question(
     )
     return ChatResponse(
         answer=answer.text,
+        found=answer.found,
         sources=[
             SourceResponse(
+                number=source.number,
                 document_id=source.document_id,
                 filename=source.filename,
                 page=source.page,

@@ -2,7 +2,7 @@
 
 Calls the real models of the configured provider. Run from the repository root:
 
-    PROVIDER=ollama python -m eval.run_eval --name baseline-ollama
+    PROVIDER=ollama python -m eval.run_eval --name my-change
 """
 
 import argparse
@@ -61,26 +61,35 @@ def summarise(ranks: list[int | None]) -> dict[str, float]:
 def summarise_splits(results: list[dict]) -> dict[str, dict]:
     metrics = {}
     for split in ("tune", "test", "follow_up"):
-        answerable = [r for r in results if r["split"] == split and r["answerable"]]
+        in_split = [r for r in results if r["split"] == split]
+        answerable = [r for r in in_split if r["answerable"]]
+        unanswerable = [r for r in in_split if not r["answerable"]]
         metrics[split] = {
             "questions": len(answerable),
             "page": summarise([r["page_rank"] for r in answerable]),
             "evidence": summarise([r["evidence_rank"] for r in answerable]),
+            "answered": sum(r["found"] for r in answerable),
+            "cited_relevant_page": sum(r["cites_relevant_page"] for r in answerable),
+            "unanswerable": len(unanswerable),
+            "refused": sum(not r["found"] for r in unanswerable),
         }
     return metrics
 
 
 def evaluate(question: dict, store: DocumentStore, service: RAGService) -> dict:
-    chunks = store.search(question["question"], k=SEARCH_DEPTH)
     relevant = question["relevant"]
-
     history = [Turn(**message) for message in question.get("history", [])]
     started = time.perf_counter()
     answer = service.answer(question["question"], history=history)
+    seconds = round(time.perf_counter() - started, 1)
+    # Search deeper than the service does, to see how far away the evidence was.
+    chunks = store.search(answer.search_question, k=SEARCH_DEPTH)
+    sources = [(source.filename, source.page) for source in answer.sources]
     return {
         "id": question["id"],
         "split": question["split"],
         "question": question["question"],
+        "search_question": answer.search_question,
         "answerable": bool(relevant),
         "page_rank": first_rank(chunks, relevant, exact=False),
         "evidence_rank": first_rank(chunks, relevant, exact=True),
@@ -89,8 +98,12 @@ def evaluate(question: dict, store: DocumentStore, service: RAGService) -> dict:
         ],
         "reference": question["reference"],
         "answer": answer.text,
-        "sources": [f"{source.filename}#{source.page}" for source in answer.sources],
-        "seconds": round(time.perf_counter() - started, 1),
+        "found": answer.found,
+        "sources": [f"{filename}#{page}" for filename, page in sources],
+        "cites_relevant_page": any(
+            (item["document"], item["page"]) in sources for item in relevant
+        ),
+        "seconds": seconds,
     }
 
 
@@ -119,7 +132,9 @@ def main() -> None:
             ).document.chunk_count
             for path in sorted((EVAL_DIR / "documents").glob("*.pdf"))
         }
-        service = RAGService(create_llm(settings), store, settings.retrieval_k)
+        service = RAGService(
+            create_llm(settings), store, settings.retrieval_k, settings.min_similarity
+        )
         results = []
         for question in questions:
             results.append(evaluate(question, store, service))

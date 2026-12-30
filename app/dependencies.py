@@ -51,4 +51,9 @@ def get_ingestion_service() -> IngestionService:
 @lru_cache
 def get_rag_service() -> RAGService:
     settings = get_settings()
-    return RAGService(create_llm(settings), get_store(), settings.retrieval_k)
+    return RAGService(
+        create_llm(settings),
+        get_store(),
+        settings.retrieval_k,
+        settings.min_similarity,
+    )

@@ -57,4 +57,4 @@ def store(tmp_path: Path) -> DocumentStore:
 
 @pytest.fixture
 def llm() -> RecordingChatModel:
-    return RecordingChatModel(responses=["The deadline is 30 days."])
+    return RecordingChatModel(responses=["The deadline is 30 days [1]."])

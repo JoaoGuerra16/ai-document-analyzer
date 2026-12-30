@@ -24,6 +24,7 @@ class ChatRequest(BaseModel):
 
 
 class SourceResponse(BaseModel):
+    number: int
     document_id: str
     filename: str
     page: int
@@ -31,4 +32,5 @@ class SourceResponse(BaseModel):
 
 class ChatResponse(BaseModel):
     answer: str
+    found: bool
     sources: list[SourceResponse]

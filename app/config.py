@@ -6,9 +6,18 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-DEFAULT_MODELS = {
-    "gemini": {"llm": "gemini-3.5-flash-lite", "embedding": "gemini-embedding-2"},
-    "ollama": {"llm": "llama3.1:8b", "embedding": "embeddinggemma"},
+# Similarity values depend on the embedding model, so each provider has its own limit.
+PROVIDER_DEFAULTS = {
+    "gemini": {
+        "llm_model": "gemini-3.5-flash-lite",
+        "embedding_model": "gemini-embedding-2",
+        "min_similarity": 0.55,
+    },
+    "ollama": {
+        "llm_model": "llama3.1:8b",
+        "embedding_model": "embeddinggemma",
+        "min_similarity": 0.3,
+    },
 }
 
 
@@ -23,9 +32,10 @@ class Settings(BaseSettings):
 
     provider: Literal["gemini", "ollama"] = "gemini"
     gemini_api_key: SecretStr | None = None
-    # Empty means the default of the chosen provider.
+    # When not set, these three use the defaults of the chosen provider.
     llm_model: str = ""
     embedding_model: str = ""
+    min_similarity: float | None = Field(default=None, ge=-1, le=1)
     chroma_dir: Path = PROJECT_ROOT / "chroma_data"
     chunk_size: int = Field(default=1000, gt=0)
     chunk_overlap: int = Field(default=200, ge=0)
@@ -36,9 +46,9 @@ class Settings(BaseSettings):
     def complete_provider(self) -> Self:
         if self.provider == "gemini" and self.gemini_api_key is None:
             raise ValueError("GEMINI_API_KEY is required when PROVIDER is gemini")
-        defaults = DEFAULT_MODELS[self.provider]
-        self.llm_model = self.llm_model or defaults["llm"]
-        self.embedding_model = self.embedding_model or defaults["embedding"]
+        for name, default in PROVIDER_DEFAULTS[self.provider].items():
+            if getattr(self, name) in ("", None):
+                setattr(self, name, default)
         return self
 
     @model_validator(mode="after")
