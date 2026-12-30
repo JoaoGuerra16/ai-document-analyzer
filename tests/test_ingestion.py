@@ -8,8 +8,8 @@ from app.rag.pdf import Page, extract_pages
 
 
 @pytest.fixture
-def service(store):
-    return IngestionService(store, chunk_size=1000, chunk_overlap=200)
+def service(store, files):
+    return IngestionService(store, files, chunk_size=1000, chunk_overlap=200)
 
 
 def test_page_numbers_skip_pages_without_text():
@@ -52,3 +52,23 @@ def test_different_files_with_the_same_name_stay_separate(service):
     second = service.ingest(make_pdf("Version two"), "contract.pdf")
 
     assert first.document.document_id != second.document.document_id
+
+
+def test_original_file_is_kept_repaired_and_deleted(service, files):
+    content = make_pdf("Notice period")
+    document_id = service.ingest(content, "contract.pdf").document.document_id
+    assert files.read(document_id) == content
+
+    # A document indexed before the app kept the files.
+    files.delete(document_id)
+    assert service.ingest(content, "contract.pdf").already_indexed
+    assert files.read(document_id) == content
+
+    assert service.delete(document_id) is True
+    assert files.read(document_id) is None
+    assert service.delete(document_id) is False
+
+
+def test_file_store_rejects_paths(files):
+    with pytest.raises(ValueError):
+        files.read("../secret")

@@ -6,6 +6,7 @@ from langchain_core.language_models import FakeListChatModel
 from langchain_core.messages import BaseMessage
 from pydantic import Field
 
+from app.rag.files import FileStore
 from app.rag.store import DocumentStore
 
 
@@ -50,6 +51,13 @@ def make_pdf(*page_texts: str) -> bytes:
     return pdf.encode("ascii")
 
 
+@pytest.fixture(autouse=True)
+def no_real_keys(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keys of the developer's shell must not reach the tests."""
+    for name in ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
+
+
 @pytest.fixture
 def store(tmp_path: Path) -> DocumentStore:
     return DocumentStore(DeterministicFakeEmbedding(size=32), tmp_path, "fake-model")
@@ -58,3 +66,8 @@ def store(tmp_path: Path) -> DocumentStore:
 @pytest.fixture
 def llm() -> RecordingChatModel:
     return RecordingChatModel(responses=["The deadline is 30 days [1]."])
+
+
+@pytest.fixture
+def files(tmp_path: Path) -> FileStore:
+    return FileStore(tmp_path / "files")

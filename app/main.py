@@ -1,13 +1,19 @@
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.chat import router as chat_router
 from app.api.documents import router as documents_router
-from app.dependencies import get_ingestion_service, get_rag_service
+from app.dependencies import (
+    build_rag_service,
+    get_ingestion_service,
+    get_settings,
+)
 from app.errors import InvalidDocumentError, ProviderError
 
 logging.basicConfig(
@@ -20,7 +26,8 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     # Build the services now, so a bad configuration stops the app at startup.
     get_ingestion_service()
-    get_rag_service()
+    settings = get_settings()
+    build_rag_service(settings.provider, settings.llm_model)
     yield
 
 
@@ -49,3 +56,7 @@ def handle_provider_error(request: Request, error: ProviderError) -> JSONRespons
 @app.get("/api/health")
 def check_health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# Last, because it matches every path the routes above do not.
+app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))

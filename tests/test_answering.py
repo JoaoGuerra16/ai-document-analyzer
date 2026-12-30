@@ -1,7 +1,10 @@
 import pytest
 from conftest import RecordingChatModel
 from langchain_core.documents import Document
+from langchain_core.language_models import GenericFakeChatModel
+from langchain_core.messages import AIMessage
 
+from app.errors import ProviderError
 from app.rag.answering import (
     NOT_FOUND_ANSWER,
     RAGService,
@@ -54,15 +57,16 @@ def test_only_cited_pages_are_returned_as_sources(filled_store):
 
     # "Payment terms" is page 7 and comes first; both chunks of page 4 share number 2.
     assert answer.found is True
-    assert answer.sources == [Source(2, "id-1", "contract.pdf", 4)]
+    assert answer.sources == [Source(2, "id-1", "contract.pdf", 4, "Deadline: 30 days")]
     [prompt] = llm.prompts
     assert "[1] contract.pdf, page 7\nPayment terms" in prompt
     assert prompt.count("contract.pdf, page 4") == 1
     assert "Deadline: 30 days" in prompt
 
 
-def test_refusal_returns_a_fixed_message_without_sources(filled_store):
-    service, _ = make_service(filled_store, "NOT_FOUND.")
+@pytest.mark.parametrize("reply", ["NOT_FOUND.", "", "[1]", "[9]."])
+def test_reply_without_an_answer_is_a_refusal(filled_store, reply):
+    service, _ = make_service(filled_store, reply)
 
     answer = service.answer("Who signed it?")
 
@@ -91,7 +95,7 @@ def test_follow_up_is_rewritten_before_the_search(filled_store):
     answer = service.answer("What about them?", history=history)
 
     assert answer.search_question == "Payment terms"
-    assert answer.sources == [Source(1, "id-1", "contract.pdf", 7)]
+    assert answer.sources == [Source(1, "id-1", "contract.pdf", 7, "Payment terms")]
     rewrite_prompt, answer_prompt = llm.prompts
     assert "message-0" not in rewrite_prompt
     assert "message-1" in rewrite_prompt
@@ -104,3 +108,22 @@ def test_question_without_history_is_not_rewritten(filled_store):
 
     assert service.answer("Deadline?").search_question == "Deadline?"
     assert len(llm.prompts) == 1
+
+
+def test_repeated_paragraphs_and_loose_citations_are_tidied(filled_store):
+    reply = "It is 30 days. \n\nIt is 30 days. \n\n[1] \n[2]"
+    service, _ = make_service(filled_store, reply)
+
+    answer = service.answer("Payment terms")
+
+    assert answer.text == "It is 30 days. [1][2]"
+    assert [source.number for source in answer.sources] == [1, 2]
+
+
+def test_refusal_is_not_reported_as_missing_information(filled_store):
+    refusal = AIMessage(content="", response_metadata={"stop_reason": "refusal"})
+    llm = GenericFakeChatModel(messages=iter([refusal]))
+    service = RAGService(llm, filled_store, k=3, min_similarity=-1)
+
+    with pytest.raises(ProviderError, match="declined"):
+        service.answer("Payment terms")

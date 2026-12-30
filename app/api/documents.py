@@ -1,13 +1,80 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    HTTPException,
+    Path,
+    Response,
+    UploadFile,
+    status,
+)
 
 from app.config import Settings
-from app.dependencies import get_ingestion_service, get_settings
+from app.dependencies import (
+    get_file_store,
+    get_ingestion_service,
+    get_settings,
+    get_store,
+)
+from app.rag.files import FileStore
 from app.rag.ingestion import IngestionService
-from app.schemas import UploadResponse
+from app.rag.pages import draw_page
+from app.rag.store import DocumentStore
+from app.schemas import DocumentResponse, PageRequest, UploadResponse
 
 router = APIRouter(prefix="/documents", tags=["documents"])
+
+# The SHA-256 of the file.
+DocumentId = Annotated[str, Path(pattern="^[0-9a-f]{64}$")]
+
+
+@router.get("")
+def list_documents(
+    store: Annotated[DocumentStore, Depends(get_store)],
+) -> list[DocumentResponse]:
+    return [
+        DocumentResponse(
+            document_id=document.document_id,
+            filename=document.filename,
+            chunk_count=document.chunk_count,
+        )
+        for document in store.list_documents()
+    ]
+
+
+@router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_document(
+    document_id: DocumentId,
+    service: Annotated[IngestionService, Depends(get_ingestion_service)],
+) -> None:
+    if not service.delete(document_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "The document does not exist.")
+
+
+# POST, because the passage is document text and URLs end up in the server log.
+@router.post("/{document_id}/pages/{number}", response_class=Response)
+def show_page(
+    document_id: DocumentId,
+    number: int,
+    request: PageRequest,
+    files: Annotated[FileStore, Depends(get_file_store)],
+) -> Response:
+    content = files.read(document_id)
+    if content is None:
+        raise HTTPException(
+            status.HTTP_404_NOT_FOUND,
+            "The original PDF is not stored. Upload it again to see its pages.",
+        )
+    drawn = draw_page(content, number, request.passage)
+    if drawn is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "The page does not exist.")
+    image, passage_found = drawn
+    return Response(
+        image,
+        media_type="image/png",
+        headers={"X-Passage-Found": str(passage_found).lower()},
+    )
 
 
 @router.post("")

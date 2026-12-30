@@ -10,8 +10,9 @@ __pycache__/
 # Embeddings reused between evaluation runs
 eval/.cache/
 
-# Local vector database
+# Local vector database and uploaded PDFs
 chroma_data/
+pdf_files/
 
 # OS specific files
 .DS_Store

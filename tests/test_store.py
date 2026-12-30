@@ -1,7 +1,7 @@
 from langchain_core.documents import Document
 from langchain_core.embeddings import DeterministicFakeEmbedding, Embeddings
 
-from app.rag.store import DocumentStore
+from app.rag.store import DocumentStore, StoredDocument
 
 
 def test_search_returns_the_chunk_with_its_metadata(store):
@@ -82,3 +82,23 @@ def test_index_searches_deeper_than_the_chroma_default(store):
 
     assert index["space"] == "cosine"
     assert index["ef_search"] == 500
+
+
+def test_delete_removes_only_the_chosen_document(store):
+    store.add("id-1", "b.pdf", [Document("Same text", metadata={"page": 1})])
+    store.add(
+        "id-2",
+        "A.pdf",
+        [Document(text, metadata={"page": 1}) for text in ("Same text", "More")],
+    )
+    assert store.list_documents() == [
+        StoredDocument("id-2", "A.pdf", 2),
+        StoredDocument("id-1", "b.pdf", 1),
+    ]
+
+    assert store.delete("id-2") is True
+
+    assert store.list_documents() == [StoredDocument("id-1", "b.pdf", 1)]
+    [chunk] = store.search("Same text", k=10)
+    assert chunk.metadata["document_id"] == "id-1"
+    assert store.delete("id-2") is False

@@ -20,6 +20,13 @@ PROVIDER_DEFAULTS = {
     },
 }
 
+# The model each provider answers with. Anthropic only answers: it has no
+# embedding models, so it cannot be the PROVIDER that searches.
+ANSWER_MODELS = {
+    **{name: values["llm_model"] for name, values in PROVIDER_DEFAULTS.items()},
+    "anthropic": "claude-opus-5-6",
+}
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -32,11 +39,13 @@ class Settings(BaseSettings):
 
     provider: Literal["gemini", "ollama"] = "gemini"
     gemini_api_key: SecretStr | None = None
+    anthropic_api_key: SecretStr | None = None
     # When not set, these three use the defaults of the chosen provider.
     llm_model: str = ""
     embedding_model: str = ""
     min_similarity: float | None = Field(default=None, ge=-1, le=1)
     chroma_dir: Path = PROJECT_ROOT / "chroma_data"
+    files_dir: Path = PROJECT_ROOT / "pdf_files"
     chunk_size: int = Field(default=1000, gt=0)
     chunk_overlap: int = Field(default=200, ge=0)
     retrieval_k: int = Field(default=3, gt=0)

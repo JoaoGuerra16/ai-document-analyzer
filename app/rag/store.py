@@ -1,4 +1,5 @@
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -45,6 +46,28 @@ class DocumentStore:
         if not metadatas:
             return None
         return StoredDocument(document_id, metadatas[0]["filename"], len(metadatas))
+
+    def list_documents(self) -> list[StoredDocument]:
+        """Return the stored documents, sorted by filename."""
+        try:
+            metadatas = self._chroma.get(include=["metadatas"])["metadatas"]
+        except Exception as e:
+            raise ProviderError("The document store could not be read.") from e
+        chunk_counts = Counter(
+            (metadata["document_id"], metadata["filename"]) for metadata in metadatas
+        )
+        documents = [StoredDocument(*key, n) for key, n in chunk_counts.items()]
+        return sorted(documents, key=lambda document: document.filename.lower())
+
+    def delete(self, document_id: str) -> bool:
+        """Delete a document. Return False if it was not stored."""
+        if self.find(document_id) is None:
+            return False
+        try:
+            self._chroma.delete(where={"document_id": document_id})
+        except Exception as e:
+            raise ProviderError("The document could not be deleted.") from e
+        return True
 
     def add(
         self, document_id: str, filename: str, chunks: list[Document]

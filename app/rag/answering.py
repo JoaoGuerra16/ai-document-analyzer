@@ -1,12 +1,13 @@
 import logging
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from langchain_core.documents import Document
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage
 
 from app.errors import ProviderError
+from app.rag.passages import find_passage
 from app.rag.prompts import ANSWER_PROMPT, NOT_FOUND, REWRITE_PROMPT
 from app.rag.store import DocumentStore
 
@@ -30,6 +31,8 @@ class Source:
     document_id: str
     filename: str
     page: int
+    # The sentence that most likely supports the answer.
+    passage: str = ""
 
 
 @dataclass(frozen=True)
@@ -71,10 +74,20 @@ class RAGService:
         text = self._ask_llm(
             ANSWER_PROMPT.format_messages(question=question, excerpts=excerpts)
         )
-        if not text or NOT_FOUND in text:
+        # Small models sometimes reply with nothing but a citation.
+        has_words = re.search(r"\w", CITATION.sub("", text))
+        if not has_words or NOT_FOUND in text:
             return Answer(NOT_FOUND_ANSWER, False, [], question)
-        text, cited = keep_valid_citations(text, len(sources))
-        return Answer(text, True, [s for s in sources if s.number in cited], question)
+        text, cited = keep_valid_citations(tidy(text), len(sources))
+        cited_sources = [
+            replace(
+                source,
+                passage=find_passage(page_texts(chunks, source), question, text),
+            )
+            for source in sources
+            if source.number in cited
+        ]
+        return Answer(text, True, cited_sources, question)
 
     def _make_standalone(self, question: str, history: list[Turn]) -> str:
         """Add the missing context, because search only sees the question."""
@@ -89,9 +102,37 @@ class RAGService:
 
     def _ask_llm(self, messages: list[BaseMessage]) -> str:
         try:
-            return self._llm.invoke(messages).text.strip()
+            reply = self._llm.invoke(messages)
         except Exception as e:
             raise ProviderError("The answer could not be generated.") from e
+        # Otherwise an empty refusal would read as "not in the documents".
+        if reply.response_metadata.get("stop_reason") == "refusal":
+            raise ProviderError("The model declined to answer this question.")
+        return reply.text.strip()
+
+
+def tidy(text: str) -> str:
+    """Drop repeated paragraphs and join citations left alone to the text before.
+
+    Small models sometimes write both.
+    """
+    paragraphs: list[str] = []
+    for paragraph in re.split(r"\n\s*\n", text):
+        paragraph = paragraph.strip()
+        if paragraphs and not re.search(r"\w", CITATION.sub("", paragraph)):
+            paragraphs[-1] += " " + "".join(paragraph.split())
+        elif paragraph not in paragraphs:
+            paragraphs.append(paragraph)
+    return "\n\n".join(paragraphs)
+
+
+def page_texts(chunks: list[Document], source: Source) -> list[str]:
+    return [
+        chunk.page_content
+        for chunk in chunks
+        if chunk.metadata["document_id"] == source.document_id
+        and chunk.metadata["page"] == source.page
+    ]
 
 
 def number_pages(chunks: list[Document]) -> tuple[list[Source], str]:
@@ -117,10 +158,10 @@ def keep_valid_citations(text: str, source_count: int) -> tuple[str, set[int]]:
     """Remove citations of sources that do not exist and return the cited numbers."""
     cited: set[int] = set()
 
-    def replace(match: re.Match[str]) -> str:
+    def keep_valid(match: re.Match[str]) -> str:
         numbers = [int(number) for number in match[1].split(",")]
         valid = [number for number in numbers if 1 <= number <= source_count]
         cited.update(valid)
         return "".join(f"[{number}]" for number in valid)
 
-    return CITATION.sub(replace, text).strip(), cited
+    return CITATION.sub(keep_valid, text).strip(), cited

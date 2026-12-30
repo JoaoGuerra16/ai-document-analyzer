@@ -16,6 +16,7 @@ from langchain_core.documents import Document
 
 from app.dependencies import create_embeddings, create_llm, get_settings
 from app.rag.answering import RAGService, Turn
+from app.rag.files import FileStore
 from app.rag.ingestion import IngestionService
 from app.rag.store import DocumentStore
 from eval.cached_embeddings import CachedEmbeddings
@@ -125,7 +126,10 @@ def main() -> None:
     # Index from scratch, so results never depend on the local database.
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
         store = DocumentStore(embeddings, Path(directory), settings.embedding_model)
-        ingestion = IngestionService(store, settings.chunk_size, settings.chunk_overlap)
+        files = FileStore(Path(directory) / "files")
+        ingestion = IngestionService(
+            store, files, settings.chunk_size, settings.chunk_overlap
+        )
         chunk_counts = {
             path.name: ingestion.ingest(
                 path.read_bytes(), path.name
@@ -143,7 +147,8 @@ def main() -> None:
     metrics = summarise_splits(results)
     report = {
         "settings": settings.model_dump(
-            mode="json", exclude={"gemini_api_key", "chroma_dir", "max_upload_bytes"}
+            mode="json",
+            exclude={"gemini_api_key", "chroma_dir", "files_dir", "max_upload_bytes"},
         ),
         "chunks": chunk_counts,
         "metrics": metrics,
